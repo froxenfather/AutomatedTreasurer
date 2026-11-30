@@ -4,3 +4,7 @@ ANTHROPIC_API_KEY=PUT YOUR KEY HERE GUYS
 # BUDGET_PATH=data/budget.csv
 # BUDGET_RESERVE=500
 # RAPIDAPI_KEY=
+
+# Copy this file and remove EXAMPLE so it j says .env
+# Then put your key there
+# Get a key here https://platform.claude.com/dashboard
