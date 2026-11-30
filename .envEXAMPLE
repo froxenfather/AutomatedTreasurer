@@ -1,0 +1,6 @@
+ANTHROPIC_API_KEY=PUT YOUR KEY HERE GUYS
+
+# Optional settings
+# BUDGET_PATH=data/budget.csv
+# BUDGET_RESERVE=500
+# RAPIDAPI_KEY=
