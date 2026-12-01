@@ -8,22 +8,39 @@ from datetime import date
 from . import budget
 from .estimators import get_estimator
 
-BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget.csv"))
+BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
+
+SEMESTER_DESC = ("Semester the money is spent in, e.g. 'Fall 2026' or 'Spring 2027' "
+                 "(Jan-May = Spring, otherwise Fall). Omit to use the current semester.")
 
 TOOLS = [
     {
         "name": "budget_summary",
-        "description": "Current club balance, planned income/expenses, and how much is available to spend. "
-                       "Income not yet received is excluded from available_to_spend.",
-        "input_schema": {"type": "object", "properties": {}},
+        "description": "Estimated vs actual revenue, expenses and ending balance for every semester, "
+                       "plus the trips planned in the chosen semester. Proposed trips are not counted.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "semester": {"type": "string", "description": SEMESTER_DESC},
+            },
+        },
     },
     {
         "name": "can_afford",
-        "description": "Check whether the club can afford a purchase of a given total cost (USD).",
+        "description": "Check whether the club can afford a trip or purchase of a given total cost (USD). "
+                       "Affordable means every ESTIMATED semester ending balance, from this semester on, "
+                       "stays >= the reserve after adding the cost. If `tournament` names a trip already "
+                       "in the plan, the cost REPLACES its current estimate instead of adding to it.",
         "input_schema": {
             "type": "object",
-            "properties": {"cost": {"type": "number"}},
+            "properties": {
+                "cost": {"type": "number", "description": "Total cost in USD"},
+                "semester": {"type": "string", "description": SEMESTER_DESC},
+                "tournament": {"type": "string",
+                               "description": "Tournament name, only if this cost is for a trip "
+                                              "(e.g. 'New Years Fest'). Omit for purchases."},
+            },
             "required": ["cost"],
         },
     },
@@ -78,9 +95,10 @@ def run_tool(name: str, args: dict) -> str:
     d = date.fromisoformat
     try:
         if name == "budget_summary":
-            out = budget.summary(BUDGET_PATH, RESERVE)
+            out = budget.summary(BUDGET_PATH, RESERVE, args.get("semester"))
         elif name == "can_afford":
-            out = budget.can_afford(BUDGET_PATH, args["cost"], RESERVE)
+            out = budget.can_afford(BUDGET_PATH, args["cost"], RESERVE,
+                                    args.get("semester"), args.get("tournament"))
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()
