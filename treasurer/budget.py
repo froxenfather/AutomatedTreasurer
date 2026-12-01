@@ -1,59 +1,191 @@
-"""Read the club budget from a CSV or XLSX and answer affordability questions.
+"""Read the club budget workbook (data/budget_v2.xlsx) and answer affordability questions.
 
-Expected columns (case-insensitive): date, description, category, amount, status
-  amount: positive = money in, negative = money out
-  status: "actual" (already happened) or "planned" (estimated / pending approval)
+The workbook has two flat tables (see its "Read Me" tab):
+  Semester Budget: one row per (Semester, Type) with revenue and semester-wide costs
+  Tournaments:     one row per (Semester, Tournament, Type) with trip costs
+Type is "Estimated", "Actual" or "Proposed". Expenses are stored as positive numbers.
+
+Totals are recomputed here from the input cells, so results don't depend on Excel having
+saved calculated values (openpyxl cannot evaluate formulas).
+
+Affordability rule (from the treasurer): a trip is affordable if the ESTIMATED ending
+balance of its semester stays >= 0 after adding the trip's cost. Because each semester's
+starting balance is the previous semester's ending balance, every later semester must
+also stay >= 0. If the trip already has an Estimated row, the new cost replaces it.
 """
 from __future__ import annotations
 
-import csv
+from datetime import date
 from pathlib import Path
 
+DUES_FEE_FACTOR = 0.88  # players x due price x 0.88 accounts for tax/fees
+TYPES = ("Estimated", "Actual")
 
-def load_rows(path: str) -> list[dict]:
-    p = Path(path)
-    if p.suffix.lower() in (".xlsx", ".xlsm"):
-        import openpyxl  # imported lazily so CSV use needs no extra deps
-
-        ws = openpyxl.load_workbook(p, data_only=True).active
-        rows = list(ws.iter_rows(values_only=True))
-        header = [str(h).strip().lower() for h in rows[0]]
-        raw = [dict(zip(header, r)) for r in rows[1:] if any(r)]
-    else:
-        with open(p, newline="", encoding="utf-8") as f:
-            raw = [{k.strip().lower(): v for k, v in r.items()} for r in csv.DictReader(f)]
-    for r in raw:
-        r["amount"] = float(r["amount"])
-        r["status"] = str(r.get("status", "actual")).strip().lower()
-    return raw
+TRIP_COSTS = ["Bid Fee", "Hotels", "Rental Cars", "Coach Flights", "CSC", "Other"]
+SEMESTER_COSTS = ["Coach Payroll", "Equipment", "Other Expenses"]
+SEASON_ORDER = {"spring": 0, "summer": 1, "fall": 2}
 
 
-def summary(path: str, reserve: float = 0.0) -> dict:
-    rows = load_rows(path)
-    balance = sum(r["amount"] for r in rows if r["status"] == "actual")
-    planned = [r["amount"] for r in rows if r["status"] == "planned"]
-    income = sum(a for a in planned if a > 0)
-    expenses = sum(a for a in planned if a < 0)  # negative number
+# ----------------------------------------------------------------------------- reading
+def _num(v) -> float | None:
+    """Number in a cell, or None for blank cells and formulas (which we recompute)."""
+    if v is None or (isinstance(v, str) and (not v.strip() or v.startswith("="))):
+        return None
+    return float(v)
+
+
+def _read_table(ws) -> list[dict]:
+    rows = list(ws.iter_rows(values_only=True))
+    header = [str(h).strip() if h is not None else "" for h in rows[0]]
+    return [dict(zip(header, r)) for r in rows[1:] if any(v is not None for v in r)]
+
+
+def _semester_key(name: str) -> tuple[int, int]:
+    """'Fall 2026' -> (2026, 2) so semesters sort in calendar order."""
+    season, _, year = name.strip().partition(" ")
+    return int(year), SEASON_ORDER.get(season.lower(), 9)
+
+
+def _norm(s) -> str:
+    return " ".join(str(s or "").split()).lower()
+
+
+def load(path: str) -> dict:
+    """Return {"semesters": {name: {type: {...}}}, "trips": [...]} with totals computed."""
+    import openpyxl  # lazy import so the module loads without it
+
+    if Path(path).suffix.lower() not in (".xlsx", ".xlsm"):
+        raise ValueError(f"Budget must be the budget_v2 .xlsx workbook, got {path!r}")
+    wb = openpyxl.load_workbook(path)  # formulas as text; we compute totals ourselves
+
+    trips = []
+    for r in _read_table(wb["Tournaments"]):
+        if not r.get("Semester") or not r.get("Tournament"):
+            continue
+        costs = {c: _num(r.get(c)) or 0.0 for c in TRIP_COSTS}
+        start = r.get("Start Date")
+        trips.append({
+            "semester": str(r["Semester"]).strip(),
+            "tournament": str(r["Tournament"]).strip(),
+            "type": str(r.get("Type") or "").strip().title(),
+            "start_date": start.date().isoformat() if hasattr(start, "date") else start,
+            **costs,
+            "total": round(sum(costs.values()), 2),
+            "notes": r.get("Notes"),
+        })
+
+    raw = {}
+    for r in _read_table(wb["Semester Budget"]):
+        if r.get("Semester") and r.get("Type"):
+            raw[(str(r["Semester"]).strip(), str(r["Type"]).strip().title())] = r
+
+    semesters: dict[str, dict] = {}
+    names = sorted({s for s, _ in raw}, key=_semester_key)
+    for typ in TYPES:
+        prev_ending = None
+        for name in names:
+            r = raw.get((name, typ))
+            if r is None:
+                continue
+            initial = _num(r.get("Initial Balance"))
+            if initial is None:  # formula linking to the previous semester's ending balance
+                initial = prev_ending or 0.0
+            dues = _num(r.get("Player Dues"))
+            if dues is None:
+                players, price = _num(r.get("Players")), _num(r.get("Due Price"))
+                dues = players * price * DUES_FEE_FACTOR if players and price else 0.0
+            fundraising = _num(r.get("Fundraising")) or 0.0
+            sem_costs = {c: _num(r.get(c)) or 0.0 for c in SEMESTER_COSTS}
+            trip_total = sum(t["total"] for t in trips if t["semester"] == name and t["type"] == typ)
+            revenue = initial + dues + fundraising
+            expenses = sum(sem_costs.values()) + trip_total
+            ending = revenue - expenses
+            semesters.setdefault(name, {})[typ] = {
+                "initial_balance": round(initial, 2),
+                "player_dues": round(dues, 2),
+                "fundraising": round(fundraising, 2),
+                "total_revenue": round(revenue, 2),
+                **{k.lower().replace(" ", "_"): round(v, 2) for k, v in sem_costs.items()},
+                "tournament_expenses": round(trip_total, 2),
+                "total_expenses": round(expenses, 2),
+                "ending_balance": round(ending, 2),
+            }
+            prev_ending = ending
+    return {"semesters": semesters, "trips": trips}
+
+
+def current_semester(today: date | None = None) -> str:
+    today = today or date.today()
+    return f"Spring {today.year}" if today.month <= 5 else f"Fall {today.year}"
+
+
+def _pick_semester(data: dict, semester: str | None) -> str:
+    names = sorted(data["semesters"], key=_semester_key)
+    if not names:
+        raise ValueError("No semesters found in the 'Semester Budget' tab")
+    if semester:
+        for n in names:
+            if _norm(n) == _norm(semester):
+                return n
+        raise ValueError(f"Unknown semester {semester!r}. Known: {', '.join(names)}")
+    cur = current_semester()
+    return cur if cur in names else names[0]
+
+
+# ------------------------------------------------------------------------------ answers
+def summary(path: str, reserve: float = 0.0, semester: str | None = None) -> dict:
+    """Estimated vs actual numbers for every semester, plus the trips in the chosen one."""
+    data = load(path)
+    sem = _pick_semester(data, semester)
     return {
-        "current_balance": round(balance, 2),
-        "planned_income_not_yet_received": round(income, 2),
-        "planned_expenses": round(-expenses, 2),
-        # Name spells out what is included so the model doesn't subtract expenses twice.
-        "projected_balance_after_planned_income_and_expenses": round(balance + income + expenses, 2),
+        "focus_semester": sem,
         "required_reserve": reserve,
-        # Money not yet received is never spendable; planned expenses are held back.
-        "available_to_spend": round(balance + expenses - reserve, 2),
-        "planned_items": [r for r in rows if r["status"] == "planned"],
+        "semesters": data["semesters"],
+        "focus_semester_trips": [
+            {k: t[k] for k in ("tournament", "type", "start_date", "total")}
+            for t in data["trips"] if t["semester"] == sem
+        ],
+        "note": "Affordability uses ESTIMATED ending balances. Proposed trips are not counted.",
     }
 
 
-def can_afford(path: str, cost: float, reserve: float = 0.0) -> dict:
-    s = summary(path, reserve)
-    remaining = s["available_to_spend"] - cost
+def can_afford(path: str, cost: float, reserve: float = 0.0,
+               semester: str | None = None, tournament: str | None = None) -> dict:
+    """Would adding a trip/purchase of `cost` keep every estimated ending balance >= reserve?
+
+    If `tournament` matches an Estimated trip in that semester, `cost` replaces its
+    current estimate instead of being added on top.
+    """
+    data = load(path)
+    sem = _pick_semester(data, semester)
+
+    replaced = 0.0
+    if tournament:
+        replaced = sum(t["total"] for t in data["trips"]
+                       if t["semester"] == sem and t["type"] == "Estimated"
+                       and _norm(t["tournament"]) == _norm(tournament))
+    change = cost - replaced  # how much the estimated plan grows
+
+    affected = [n for n in sorted(data["semesters"], key=_semester_key)
+                if _semester_key(n) >= _semester_key(sem) and "Estimated" in data["semesters"][n]]
+    balances = []
+    for n in affected:
+        before = data["semesters"][n]["Estimated"]["ending_balance"]
+        after = round(before - change, 2)
+        balances.append({"semester": n, "estimated_ending_before": before,
+                         "estimated_ending_after": after, "ok": after >= reserve})
+
+    focus = balances[0] if balances else None
     return {
-        "affordable": remaining >= 0,
+        "affordable": all(b["ok"] for b in balances),
+        "semester": sem,
         "cost": cost,
-        "available_to_spend": s["available_to_spend"],
-        "remaining_after_purchase": round(remaining, 2),
-        "balance_basis": "actual balance - planned expenses - reserve (unreceived income excluded)",
+        "replaces_existing_estimate": round(replaced, 2) if replaced else None,
+        "net_change_to_plan": round(change, 2),
+        "required_reserve": reserve,
+        "headroom_before": focus["estimated_ending_before"] - reserve if focus else None,
+        "remaining_after": focus["estimated_ending_after"] - reserve if focus else None,
+        "balances_by_semester": balances,
+        "basis": "estimated semester revenue - estimated expenses - this cost; "
+                 "later semesters inherit the change through their starting balance",
     }
