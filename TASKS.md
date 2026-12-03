@@ -43,7 +43,7 @@ and mocked responses so they're free and repeatable.
 
 ---
 
-## 1. Frontend
+## 1. Frontend- Big Freese
 
 - [ ] **1.1 Text box UI** — a single page with a text field and a response area where the
       treasurer can ask a budget question or request an itinerary. Simple options: Streamlit,
