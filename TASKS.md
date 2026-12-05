@@ -43,7 +43,7 @@ and it could be considered sensitive, use fake data for the time being.
       key, how to run the agent and the tests. Owner: ___
 - [ ] **Club config file** — e.g. `data/club_config.json` holding fixed form values: club name,
       treasurer first/last name, CWID, phone, officer email, home city/airport (DEN).
-      Needed by the itinerary form (sections 1 and 6). Keep real personal info out of git. Owner: ___
+      Needed by the itinerary form (sections 1 and 6). Keep real personal info out of git. Owner: Shiyuan
 
 ---
 
