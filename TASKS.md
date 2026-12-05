@@ -38,7 +38,7 @@ and it could be considered sensitive, use fake data for the time being.
 
 - [ ] **Test setup** — add `pytest` to `requirements.txt`, create `tests/`, add a tiny test
       workbook fixture (`tests/fixtures/budget_test.xlsx`) so tests never depend on the real
-      budget file. Owner: ___
+      budget file. Owner: Shiyuan
 - [ ] **README** — setup steps: install requirements, copy `.envEXAMPLE` to `.env`, add API
       key, how to run the agent and the tests. Owner: ___
 - [ ] **Club config file** — e.g. `data/club_config.json` holding fixed form values: club name,
