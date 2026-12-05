@@ -7,6 +7,7 @@ from datetime import date
 
 from . import budget
 from .estimators import get_estimator
+from .money import format_money
 
 BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
@@ -110,4 +111,4 @@ def run_tool(name: str, args: dict) -> str:
             return json.dumps({"error": f"unknown tool {name}"})
     except Exception as e:  # return errors to the model instead of crashing the loop
         return json.dumps({"error": str(e)})
-    return json.dumps(out, default=str)
+    return json.dumps(format_money(out), default=str)

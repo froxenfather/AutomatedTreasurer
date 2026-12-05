@@ -76,7 +76,7 @@ Mostly built. Remaining work:
       router step in front of two agents — group decision). If the choice is a dropdown/selector
       in the UI, the frontend part belongs to the 1.1 owner. Owner: ___
 - [ ] **2.2 Formatted money** — tools return raw numbers (`12540.0`), so answers show them that
-      way. Return/display amounts as `$12,540.00`. Owner: ___
+      way. Return/display amounts as `$12,540.00`. Owner: Shiyuan
 - [ ] **2.3 Add a proposed trip to the budget** — after an itinerary is approved, write its
       estimated costs to the Tournaments tab as a `Proposed` row (treasurer flips it to
       `Estimated`). Note: openpyxl doesn't recalculate formulas, so `budget.py` already
