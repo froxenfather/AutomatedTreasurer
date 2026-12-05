@@ -22,6 +22,8 @@ Rules:
 - Never claim to have booked or submitted anything. Everything is a draft for human review.
 - Travel info is due 14 days before departure. Call check_deadline for every trip and flag it
   if `too_late` is true. Do not work out the date yourself.
+- Build the travel roster and choose drivers only with build_roster. Coaches are never on
+  the roster, and only Approved Drivers may drive; if `enough_drivers` is false, say so.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

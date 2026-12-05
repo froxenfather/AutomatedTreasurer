@@ -9,9 +9,12 @@ from . import budget
 from .deadline import check_deadline
 from .estimators import get_estimator
 from .money import format_money
+from .roster import build_roster, pick_drivers, write_roster
 
 BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
+# Has real CWIDs, so it goes in output/, which git ignores.
+ROSTER_PATH = os.environ.get("ROSTER_PATH", os.path.join("output", "travel_roster.txt"))
 
 SEMESTER_DESC = ("Semester the money is spent in, e.g. 'Fall 2026' or 'Spring 2027' "
                  "(Jan-May = Spring, otherwise Fall). Omit to use the current semester.")
@@ -55,6 +58,20 @@ TOOLS = [
                 "departure": {"type": "string", "description": "YYYY-MM-DD"},
             },
             "required": ["departure"],
+        },
+    },
+    {
+        "name": "build_roster",
+        "description": "Write the travel roster file (players only, 'Last, First, CWID') and, if vehicles "
+                       "is given, pick one driver per vehicle from Approved Drivers who are on the trip.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "going": {"type": "array", "items": {"type": "string"},
+                          "description": "'First Last' of everyone on the trip, players and coaches. "
+                                         "Omit to put every player on the roster."},
+                "vehicles": {"type": "integer", "description": "Number of vehicles that need a driver"},
+            },
         },
     },
     {
@@ -114,6 +131,12 @@ def run_tool(name: str, args: dict) -> str:
                                     args.get("semester"), args.get("tournament"))
         elif name == "check_deadline":
             out = check_deadline(d(args["departure"]))
+        elif name == "build_roster":
+            going = args.get("going")
+            out = build_roster(BUDGET_PATH, going)
+            out["roster_file"] = write_roster(out["roster"], ROSTER_PATH)
+            if args.get("vehicles"):
+                out.update(pick_drivers(BUDGET_PATH, going or [], args["vehicles"]))
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()

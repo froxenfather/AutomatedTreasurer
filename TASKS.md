@@ -107,7 +107,7 @@ The big one, split into subtasks that can be built in parallel. The final output
       confirm it. Otherwise don't guess required fields. Owner: ___
 - [ ] **3.2 Roster & drivers** — read Player Information and Approved Drivers from
       `budget_v2.xlsx`. Build the travel roster file in `Last Name, First Name, CWID` format
-      (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: ___
+      (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: Shiyuan
 - [ ] **3.3 14-day deadline check** — code (not the prompt) computes the submission deadline
       (departure − 14 days) and flags trips that are too late. Owner: Shiyuan
 - [ ] **3.4 Live travel research tools** — replace the placeholder `RoughEstimator`
