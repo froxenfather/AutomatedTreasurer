@@ -8,6 +8,7 @@ from datetime import date
 from . import budget
 from .deadline import check_deadline
 from .estimators import get_estimator
+from .intake import REQUIRED, check_trip_details
 from .money import format_money
 from .roster import build_roster, pick_drivers, write_roster
 
@@ -58,6 +59,25 @@ TOOLS = [
                 "departure": {"type": "string", "description": "YYYY-MM-DD"},
             },
             "required": ["departure"],
+        },
+    },
+    {
+        "name": "check_trip_details",
+        "description": "Before drafting an itinerary: compare the trip details gathered so far with the "
+                       "form's required fields. Returns the questions to ask for missing fields and the "
+                       "fields to confirm because you filled them in yourself.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "details": {"type": "object", "description": (
+                    "Known details. Keys: " + ", ".join(REQUIRED) + ", registration_fee_amount, "
+                    "registration_fee_url, overnight_details. registration_fee_type is one of "
+                    "online/cash/none/other; lodging_type is hotel/free_stay/day_trip; going and "
+                    "transport_types are lists. Leave out anything you don't know.")},
+                "guessed": {"type": "array", "items": {"type": "string"},
+                            "description": "Keys you filled in from context rather than from the treasurer"},
+            },
+            "required": ["details"],
         },
     },
     {
@@ -131,6 +151,8 @@ def run_tool(name: str, args: dict) -> str:
                                     args.get("semester"), args.get("tournament"))
         elif name == "check_deadline":
             out = check_deadline(d(args["departure"]))
+        elif name == "check_trip_details":
+            out = check_trip_details(args["details"], args.get("guessed"))
         elif name == "build_roster":
             going = args.get("going")
             out = build_roster(BUDGET_PATH, going)

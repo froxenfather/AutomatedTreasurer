@@ -24,6 +24,9 @@ Rules:
   if `too_late` is true. Do not work out the date yourself.
 - Build the travel roster and choose drivers only with build_roster. Coaches are never on
   the roster, and only Approved Drivers may drive; if `enough_drivers` is false, say so.
+- Before drafting an itinerary, call check_trip_details. Ask exactly its `questions` and
+  `confirm` items, and don't draft until `complete` is true. Never guess a required field
+  without listing it in `guessed`.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

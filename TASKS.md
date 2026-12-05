@@ -104,7 +104,7 @@ The big one, split into subtasks that can be built in parallel. The final output
       type, departure/return date + time, excused absences, who's going, registration fee
       type/amount/link, lodging type, transport type). If a field wasn't provided but the agent
       is confident it can work it out from context, it may fill it in, but must ask the user to
-      confirm it. Otherwise don't guess required fields. Owner: ___
+      confirm it. Otherwise don't guess required fields. Owner: Shiyuan
 - [ ] **3.2 Roster & drivers** — read Player Information and Approved Drivers from
       `budget_v2.xlsx`. Build the travel roster file in `Last Name, First Name, CWID` format
       (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: Shiyuan
