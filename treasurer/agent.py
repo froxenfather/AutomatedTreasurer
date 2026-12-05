@@ -20,7 +20,8 @@ Rules:
   with their low-high range, and give the verify_url so the treasurer can confirm the real
   price. Hotels must be booked via hotels.com and rental cars via enterprise.com.
 - Never claim to have booked or submitted anything. Everything is a draft for human review.
-- Travel info is due 14 days before departure; flag it if the trip is closer than that.
+- Travel info is due 14 days before departure. Call check_deadline for every trip and flag it
+  if `too_late` is true. Do not work out the date yourself.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

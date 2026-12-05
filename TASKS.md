@@ -109,7 +109,7 @@ The big one, split into subtasks that can be built in parallel. The final output
       `budget_v2.xlsx`. Build the travel roster file in `Last Name, First Name, CWID` format
       (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: ___
 - [ ] **3.3 14-day deadline check** — code (not the prompt) computes the submission deadline
-      (departure − 14 days) and flags trips that are too late. Owner: ___
+      (departure − 14 days) and flags trips that are too late. Owner: Shiyuan
 - [ ] **3.4 Live travel research tools** — replace the placeholder `RoughEstimator`
       (`treasurer/estimators.py`) with real data. Each returns a few options **plus its own
       recommendation and why**: Owner: ___

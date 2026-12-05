@@ -6,6 +6,7 @@ import os
 from datetime import date
 
 from . import budget
+from .deadline import check_deadline
 from .estimators import get_estimator
 from .money import format_money
 
@@ -43,6 +44,17 @@ TOOLS = [
                                               "(e.g. 'New Years Fest'). Omit for purchases."},
             },
             "required": ["cost"],
+        },
+    },
+    {
+        "name": "check_deadline",
+        "description": "Submission deadline for a trip (14 days before departure) and whether it is too late.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "departure": {"type": "string", "description": "YYYY-MM-DD"},
+            },
+            "required": ["departure"],
         },
     },
     {
@@ -100,6 +112,8 @@ def run_tool(name: str, args: dict) -> str:
         elif name == "can_afford":
             out = budget.can_afford(BUDGET_PATH, args["cost"], RESERVE,
                                     args.get("semester"), args.get("tournament"))
+        elif name == "check_deadline":
+            out = check_deadline(d(args["departure"]))
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()
