@@ -38,12 +38,12 @@ and it could be considered sensitive, use fake data for the time being.
 
 - [ ] **Test setup** — add `pytest` to `requirements.txt`, create `tests/`, add a tiny test
       workbook fixture (`tests/fixtures/budget_test.xlsx`) so tests never depend on the real
-      budget file. Owner: ___
+      budget file. Owner: Shiyuan
 - [ ] **README** — setup steps: install requirements, copy `.envEXAMPLE` to `.env`, add API
       key, how to run the agent and the tests. Owner: ___
 - [ ] **Club config file** — e.g. `data/club_config.json` holding fixed form values: club name,
       treasurer first/last name, CWID, phone, officer email, home city/airport (DEN).
-      Needed by the itinerary form (sections 1 and 6). Keep real personal info out of git. Owner: ___
+      Needed by the itinerary form (sections 1 and 6). Keep real personal info out of git. Owner: Shiyuan
 
 ---
 
@@ -76,14 +76,14 @@ Mostly built. Remaining work:
       router step in front of two agents — group decision). If the choice is a dropdown/selector
       in the UI, the frontend part belongs to the 1.1 owner. Owner: ___
 - [ ] **2.2 Formatted money** — tools return raw numbers (`12540.0`), so answers show them that
-      way. Return/display amounts as `$12,540.00`. Owner: ___
+      way. Return/display amounts as `$12,540.00`. Owner: Shiyuan
 - [ ] **2.3 Add a proposed trip to the budget** — after an itinerary is approved, write its
       estimated costs to the Tournaments tab as a `Proposed` row (treasurer flips it to
       `Estimated`). Note: openpyxl doesn't recalculate formulas, so `budget.py` already
       recomputes totals itself — keep it that way. Owner: ___
 - [ ] **2.4 (Optional) Import OreConnect transactions** — read the Transactions History export
       and fill in Actual rows. Its amounts are positive for charges, same as budget_v2. Owner: ___
-- [ ] **Tests (`tests/test_budget.py`):** Owner: ___
+- [ ] **Tests (`tests/test_budget.py`):** Owner: Shiyuan
   - totals match the workbook (Fall est. ending 14,190; Spring est. ending 9,012;
     Fall actual ending 13,927.30)
   - $5,000 Spring trip → affordable; $10,000 → not affordable ($988 short)
@@ -104,12 +104,12 @@ The big one, split into subtasks that can be built in parallel. The final output
       type, departure/return date + time, excused absences, who's going, registration fee
       type/amount/link, lodging type, transport type). If a field wasn't provided but the agent
       is confident it can work it out from context, it may fill it in, but must ask the user to
-      confirm it. Otherwise don't guess required fields. Owner: ___
+      confirm it. Otherwise don't guess required fields. Owner: Shiyuan
 - [ ] **3.2 Roster & drivers** — read Player Information and Approved Drivers from
       `budget_v2.xlsx`. Build the travel roster file in `Last Name, First Name, CWID` format
-      (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: ___
+      (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: Shiyuan
 - [ ] **3.3 14-day deadline check** — code (not the prompt) computes the submission deadline
-      (departure − 14 days) and flags trips that are too late. Owner: ___
+      (departure − 14 days) and flags trips that are too late. Owner: Shiyuan
 - [ ] **3.4 Live travel research tools** — replace the placeholder `RoughEstimator`
       (`treasurer/estimators.py`) with real data. Each returns a few options **plus its own
       recommendation and why**: Owner: ___

@@ -20,7 +20,13 @@ Rules:
   with their low-high range, and give the verify_url so the treasurer can confirm the real
   price. Hotels must be booked via hotels.com and rental cars via enterprise.com.
 - Never claim to have booked or submitted anything. Everything is a draft for human review.
-- Travel info is due 14 days before departure; flag it if the trip is closer than that.
+- Travel info is due 14 days before departure. Call check_deadline for every trip and flag it
+  if `too_late` is true. Do not work out the date yourself.
+- Build the travel roster and choose drivers only with build_roster. Coaches are never on
+  the roster, and only Approved Drivers may drive; if `enough_drivers` is false, say so.
+- Before drafting an itinerary, call check_trip_details. Ask exactly its `questions` and
+  `confirm` items, and don't draft until `complete` is true. Never guess a required field
+  without listing it in `guessed`.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

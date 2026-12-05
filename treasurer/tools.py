@@ -6,10 +6,16 @@ import os
 from datetime import date
 
 from . import budget
+from .deadline import check_deadline
 from .estimators import get_estimator
+from .intake import REQUIRED, check_trip_details
+from .money import format_money
+from .roster import build_roster, pick_drivers, write_roster
 
 BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
+# Has real CWIDs, so it goes in output/, which git ignores.
+ROSTER_PATH = os.environ.get("ROSTER_PATH", os.path.join("output", "travel_roster.txt"))
 
 SEMESTER_DESC = ("Semester the money is spent in, e.g. 'Fall 2026' or 'Spring 2027' "
                  "(Jan-May = Spring, otherwise Fall). Omit to use the current semester.")
@@ -42,6 +48,50 @@ TOOLS = [
                                               "(e.g. 'New Years Fest'). Omit for purchases."},
             },
             "required": ["cost"],
+        },
+    },
+    {
+        "name": "check_deadline",
+        "description": "Submission deadline for a trip (14 days before departure) and whether it is too late.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "departure": {"type": "string", "description": "YYYY-MM-DD"},
+            },
+            "required": ["departure"],
+        },
+    },
+    {
+        "name": "check_trip_details",
+        "description": "Before drafting an itinerary: compare the trip details gathered so far with the "
+                       "form's required fields. Returns the questions to ask for missing fields and the "
+                       "fields to confirm because you filled them in yourself.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "details": {"type": "object", "description": (
+                    "Known details. Keys: " + ", ".join(REQUIRED) + ", registration_fee_amount, "
+                    "registration_fee_url, overnight_details. registration_fee_type is one of "
+                    "online/cash/none/other; lodging_type is hotel/free_stay/day_trip; going and "
+                    "transport_types are lists. Leave out anything you don't know.")},
+                "guessed": {"type": "array", "items": {"type": "string"},
+                            "description": "Keys you filled in from context rather than from the treasurer"},
+            },
+            "required": ["details"],
+        },
+    },
+    {
+        "name": "build_roster",
+        "description": "Write the travel roster file (players only, 'Last, First, CWID') and, if vehicles "
+                       "is given, pick one driver per vehicle from Approved Drivers who are on the trip.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "going": {"type": "array", "items": {"type": "string"},
+                          "description": "'First Last' of everyone on the trip, players and coaches. "
+                                         "Omit to put every player on the roster."},
+                "vehicles": {"type": "integer", "description": "Number of vehicles that need a driver"},
+            },
         },
     },
     {
@@ -99,6 +149,16 @@ def run_tool(name: str, args: dict) -> str:
         elif name == "can_afford":
             out = budget.can_afford(BUDGET_PATH, args["cost"], RESERVE,
                                     args.get("semester"), args.get("tournament"))
+        elif name == "check_deadline":
+            out = check_deadline(d(args["departure"]))
+        elif name == "check_trip_details":
+            out = check_trip_details(args["details"], args.get("guessed"))
+        elif name == "build_roster":
+            going = args.get("going")
+            out = build_roster(BUDGET_PATH, going)
+            out["roster_file"] = write_roster(out["roster"], ROSTER_PATH)
+            if args.get("vehicles"):
+                out.update(pick_drivers(BUDGET_PATH, going or [], args["vehicles"]))
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()
@@ -110,4 +170,4 @@ def run_tool(name: str, args: dict) -> str:
             return json.dumps({"error": f"unknown tool {name}"})
     except Exception as e:  # return errors to the model instead of crashing the loop
         return json.dumps({"error": str(e)})
-    return json.dumps(out, default=str)
+    return json.dumps(format_money(out), default=str)
