@@ -83,7 +83,7 @@ Mostly built. Remaining work:
       recomputes totals itself — keep it that way. Owner: ___
 - [ ] **2.4 (Optional) Import OreConnect transactions** — read the Transactions History export
       and fill in Actual rows. Its amounts are positive for charges, same as budget_v2. Owner: ___
-- [ ] **Tests (`tests/test_budget.py`):** Owner: ___
+- [ ] **Tests (`tests/test_budget.py`):** Owner: Shiyuan
   - totals match the workbook (Fall est. ending 14,190; Spring est. ending 9,012;
     Fall actual ending 13,927.30)
   - $5,000 Spring trip → affordable; $10,000 → not affordable ($988 short)
