@@ -135,7 +135,7 @@ The big one, split into subtasks that can be built in parallel. The final output
 - [ ] **3.6 Itinerary document** — produce the draft in the form's six sections (club info,
       destination, funding, lodging, transportation, acknowledgements), showing only the
       conditional fields that apply. Anything unconfirmed is marked `TODO: verify`.
-      Output as Markdown or Word, plus the roster file. Owner: ___
+      Output as Markdown or Word, plus the roster file. Owner: Shiyuan
 - [ ] **3.7 Treasurer review** — show the completed itinerary and wait for an explicit
       "approve" before it is treated as final (and before anything is submitted, if 3.8 is
       built). Changes loop back to the relevant step. Owner: ___

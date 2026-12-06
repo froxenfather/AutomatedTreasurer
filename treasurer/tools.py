@@ -9,7 +9,9 @@ from . import budget
 from .cost import trip_cost
 from .deadline import check_deadline
 from .estimators import get_estimator
+from .club import load_club_config
 from .intake import REQUIRED, check_trip_details
+from .itinerary import build_itinerary
 from .money import format_money
 from .roster import build_roster, pick_drivers, write_roster
 
@@ -17,6 +19,7 @@ BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
 # Has real CWIDs, so it goes in output/, which git ignores.
 ROSTER_PATH = os.environ.get("ROSTER_PATH", os.path.join("output", "travel_roster.txt"))
+ITINERARY_PATH = os.environ.get("ITINERARY_PATH", os.path.join("output", "itinerary.md"))
 
 SEMESTER_DESC = ("Semester the money is spent in, e.g. 'Fall 2026' or 'Spring 2027' "
                  "(Jan-May = Spring, otherwise Fall). Omit to use the current semester.")
@@ -98,6 +101,25 @@ TOOLS = [
         },
     },
     {
+        "name": "build_itinerary",
+        "description": "Write the itinerary draft in the form's six sections (Markdown) and return it. "
+                       "Club info comes from the club config. Missing required fields come out as "
+                       "'TODO: verify', and so do fields listed in `unconfirmed`.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "trip": {"type": "object", "description": (
+                    "Everything known about the trip: the check_trip_details keys, plus roster_file, "
+                    "drivers, funds_answer (from trip_cost), mileage, transport_comments, "
+                    "registration_fee_comments, hotel_name, hotel_address, hotel_phone, hotels_com_link, "
+                    "check_in_date, nights, rate_per_night, room_type, rooms, reservation_names, "
+                    "gas_reimbursement, rental_vehicle_type, vehicles, airline, ticket_rate, "
+                    "departing_flight, returning_flight, and unconfirmed (list of keys not yet confirmed).")},
+            },
+            "required": ["trip"],
+        },
+    },
+    {
         "name": "build_roster",
         "description": "Write the travel roster file (players only, 'Last, First, CWID') and, if vehicles "
                        "is given, pick one driver per vehicle from Approved Drivers who are on the trip.",
@@ -174,6 +196,12 @@ def run_tool(name: str, args: dict) -> str:
             out = check_deadline(d(args["departure"]))
         elif name == "check_trip_details":
             out = check_trip_details(args["details"], args.get("guessed"))
+        elif name == "build_itinerary":
+            text = build_itinerary(args["trip"], load_club_config())
+            os.makedirs(os.path.dirname(ITINERARY_PATH) or ".", exist_ok=True)
+            with open(ITINERARY_PATH, "w", encoding="utf-8") as f:
+                f.write(text)
+            out = {"itinerary_file": ITINERARY_PATH, "itinerary": text}
         elif name == "build_roster":
             going = args.get("going")
             out = build_roster(BUDGET_PATH, going)

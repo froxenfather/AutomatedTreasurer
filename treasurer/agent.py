@@ -29,6 +29,8 @@ Rules:
   without listing it in `guessed`.
 - Total a trip only with trip_cost, using the HIGH end of each estimate range, and copy its
   `funds_answer` into the form's "enough funds?" question.
+- Write the itinerary only with build_itinerary, after check_trip_details is complete. Show
+  the treasurer its Markdown and point out every `TODO: verify`.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:
