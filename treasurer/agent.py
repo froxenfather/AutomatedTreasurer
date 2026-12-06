@@ -27,6 +27,8 @@ Rules:
 - Before drafting an itinerary, call check_trip_details. Ask exactly its `questions` and
   `confirm` items, and don't draft until `complete` is true. Never guess a required field
   without listing it in `guessed`.
+- Total a trip only with trip_cost, using the HIGH end of each estimate range, and copy its
+  `funds_answer` into the form's "enough funds?" question.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

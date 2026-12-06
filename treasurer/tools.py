@@ -6,6 +6,7 @@ import os
 from datetime import date
 
 from . import budget
+from .cost import trip_cost
 from .deadline import check_deadline
 from .estimators import get_estimator
 from .intake import REQUIRED, check_trip_details
@@ -48,6 +49,22 @@ TOOLS = [
                                               "(e.g. 'New Years Fest'). Omit for purchases."},
             },
             "required": ["cost"],
+        },
+    },
+    {
+        "name": "trip_cost",
+        "description": "Total a trip (registration + lodging + transport + flights, USD) and answer the "
+                       "form's 'enough funds?' question using can_afford. Returns the exact form answer.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "registration": {"type": "number"},
+                "lodging": {"type": "number"},
+                "transport": {"type": "number", "description": "Rental cars or gas"},
+                "flights": {"type": "number"},
+                "semester": {"type": "string", "description": SEMESTER_DESC},
+                "tournament": {"type": "string", "description": "Tournament name, so an existing estimate is replaced"},
+            },
         },
     },
     {
@@ -149,6 +166,10 @@ def run_tool(name: str, args: dict) -> str:
         elif name == "can_afford":
             out = budget.can_afford(BUDGET_PATH, args["cost"], RESERVE,
                                     args.get("semester"), args.get("tournament"))
+        elif name == "trip_cost":
+            out = trip_cost(BUDGET_PATH, args.get("semester"), args.get("tournament"),
+                            args.get("registration", 0), args.get("lodging", 0),
+                            args.get("transport", 0), args.get("flights", 0), RESERVE)
         elif name == "check_deadline":
             out = check_deadline(d(args["departure"]))
         elif name == "check_trip_details":

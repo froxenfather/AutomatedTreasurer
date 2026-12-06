@@ -131,7 +131,7 @@ The big one, split into subtasks that can be built in parallel. The final output
 - [ ] **3.5 Cost estimate** — total the trip (registration + lodging + transport + flights),
       and run the `can_afford` check to answer the form's "enough funds?" question.
       *(Optional: compare with what similar past trips actually cost — Tournaments tab, Actual
-      rows.)* Owner: ___
+      rows.)* Owner: Shiyuan
 - [ ] **3.6 Itinerary document** — produce the draft in the form's six sections (club info,
       destination, funding, lodging, transportation, acknowledgements), showing only the
       conditional fields that apply. Anything unconfirmed is marked `TODO: verify`.
