@@ -110,35 +110,35 @@ The big one, split into subtasks that can be built in parallel. The final output
       (**players only — coaches are left off**). Pick drivers only from Approved Drivers. Owner: Shiyuan
 - [ ] **3.3 14-day deadline check** — code (not the prompt) computes the submission deadline
       (departure − 14 days) and flags trips that are too late. Owner: Shiyuan
-- [ ] **3.4 Live travel research tools** — replace the placeholder `RoughEstimator`
+- [x] **3.4 Live travel research tools** — replace the placeholder `RoughEstimator`
       (`treasurer/estimators.py`) with real data. Each returns a few options **plus its own
-      recommendation and why**: Owner: ___
-  - [ ] **Hotels** — any API is fine as long as results are reasonably accurate: name, address,
+      recommendation and why**: Owner: Jack
+  - [x] **Hotels** — any API is fine as long as results are reasonably accurate: name, address,
         phone, rate per night, room type. The treasurer looks up the hotels.com link (required
         by the form) manually from the name/address. **Prefer hotels with breakfast included:**
         if the API can filter or report it, add a `breakfast_included` flag (on by default) and
         show it on each option; if it can't, say so in the results and leave it for the
-        treasurer to check on hotels.com. Owner: ___
-  - [ ] **Rental vehicles** — doesn't have to come from enterprise.com; the owner decides how to
+        treasurer to check on hotels.com. Owner: Jack
+  - [x] **Rental vehicles** — doesn't have to come from enterprise.com; the owner decides how to
         get the information: vehicle type (Compact / Full Size / Minivan / Large SUV /
-        12-Passenger Van), price, number of vehicles for the headcount. Owner: ___
-  - [ ] **Flights** — airline, flight numbers (departing + returning), rate per ticket.
-        Google Flights is what's used today; find an API that's easier for code. Owner: ___
-  - [ ] **Mileage** — distance from campus to the destination (form section 5). Owner: ___
+        12-Passenger Van), price, number of vehicles for the headcount. Owner: Jack
+  - [x] **Flights** — airline, flight numbers (departing + returning), rate per ticket.
+        Google Flights is what's used today; find an API that's easier for code. Owner: Jack
+  - [x] **Mileage** — distance from campus to the destination (form section 5). Owner: Jack
   - Research note: check each site's terms / available APIs first (official APIs, RapidAPI,
     or browser automation). Keep a "verify on the real site" link in results (for hotels, the
     treasurer finds the hotels.com listing manually).
 - [ ] **3.5 Cost estimate** — total the trip (registration + lodging + transport + flights),
       and run the `can_afford` check to answer the form's "enough funds?" question.
       *(Optional: compare with what similar past trips actually cost — Tournaments tab, Actual
-      rows.)* Owner: ___
+      rows.)* Owner: Shiyuan
 - [ ] **3.6 Itinerary document** — produce the draft in the form's six sections (club info,
       destination, funding, lodging, transportation, acknowledgements), showing only the
       conditional fields that apply. Anything unconfirmed is marked `TODO: verify`.
-      Output as Markdown or Word, plus the roster file. Owner: ___
-- [ ] **3.7 Treasurer review** — show the completed itinerary and wait for an explicit
+      Output as Markdown or Word, plus the roster file. Owner: Shiyuan
+- [x] **3.7 Treasurer review** — show the completed itinerary and wait for an explicit
       "approve" before it is treated as final (and before anything is submitted, if 3.8 is
-      built). Changes loop back to the relevant step. Owner: ___
+      built). Changes loop back to the relevant step. Owner: Jack
 - [ ] **3.8 (Optional) OreConnect form filling** — a separate agent/system: the treasurer logs into
       OreConnect themselves (we never store their password), then screen/browser automation
       (e.g. Playwright or a computer-use agent) fills each field from the approved itinerary and

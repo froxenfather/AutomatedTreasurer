@@ -1,0 +1,463 @@
+{
+ "status": true,
+ "data": {
+  "content": {
+   "items": [
+    {
+     "type": "RESULTS_COUNT",
+     "content": {
+      "label": "1002 results"
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Ford Focus",
+      "subtitle": "or similar medium car",
+      "specs": "5 seats | 2 doors",
+      "location": {
+       "pickup": {
+        "location": "Tempe - Priest Drive",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Hertz",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/4004_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$104",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $104 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Mazda 3",
+      "subtitle": "or similar large car",
+      "specs": "5 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Tempe - Priest Drive",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Hertz",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/4004_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$108",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $108 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Nissan Kicks",
+      "subtitle": "or similar SUV",
+      "specs": "5 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Tempe - Priest Drive",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Hertz",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/4004_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$117",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $117 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "mobile-only-price-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Mobile-only price",
+        "variation": "DEFAULT"
+       },
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Toyota RAV4  ",
+      "subtitle": "or similar SUV",
+      "specs": "5 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Chandler - Golden Keys East",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Budget",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/438_logo_200.png",
+       "rating": {
+        "score": "9.3",
+        "description": "Superb",
+        "reviewCountText": "2 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Budget as 9.3 out of 10, Superb."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$120",
+       "originalPriceDisplay": "$134",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Was $134 , Now $120 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Chevrolet Spark",
+      "subtitle": "or similar small car",
+      "specs": "4 seats | 2 doors",
+      "location": {
+       "pickup": {
+        "location": "Tempe - Priest Drive",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Hertz",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/4004_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$104",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $104 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "mobile-only-price-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Mobile-only price",
+        "variation": "DEFAULT"
+       },
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Kia Rio",
+      "subtitle": "or similar small car",
+      "specs": "5 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Chandler - Golden Keys East",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Budget",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/438_logo_200.png",
+       "rating": {
+        "score": "9.3",
+        "description": "Superb",
+        "reviewCountText": "2 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Budget as 9.3 out of 10, Superb."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$108",
+       "originalPriceDisplay": "$120",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Was $120 , Now $108 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Nissan  Pathfinder",
+      "subtitle": "or similar minivan",
+      "specs": "7 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Tempe - Priest Drive",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Hertz",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/4004_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$158",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $158 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Nissan  Pathfinder",
+      "subtitle": "or similar minivan",
+      "specs": "7 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Phoenix - West Camelback Road",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Thrifty",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/227_logo_200.png",
+       "rating": {
+        "score": "10",
+        "description": "Exceptional",
+        "reviewCountText": "4 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Thrifty as 10 out of 10, Exceptional."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$163",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $163 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "mobile-only-price-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Mobile-only price",
+        "variation": "DEFAULT"
+       },
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Jeep Grand Cherokee L",
+      "subtitle": "or similar SUV",
+      "specs": "7 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Chandler - Golden Keys East",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Budget",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/438_logo_200.png",
+       "rating": {
+        "score": "9.3",
+        "description": "Superb",
+        "reviewCountText": "2 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Budget as 9.3 out of 10, Superb."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$160",
+       "originalPriceDisplay": "$178",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Was $178 , Now $160 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "mobile-only-price-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Mobile-only price",
+        "variation": "DEFAULT"
+       },
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Jeep Grand Cherokee L",
+      "subtitle": "or similar SUV",
+      "specs": "7 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Chandler - Golden Keys East",
+        "detail": "Downtown",
+        "accessibility": "Pick-up information: Downtown"
+       }
+      },
+      "supplier": {
+       "name": "Avis",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/403_logo_200.png"
+      },
+      "pricing": {
+       "finalPriceDisplay": "$160",
+       "originalPriceDisplay": "$178",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Was $178 , Now $160 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Ford Transit  ",
+      "subtitle": "or similar minivan",
+      "specs": "12 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Phoenix Sky Harbor International Airport",
+        "detail": "Shuttle Bus",
+        "accessibility": "Pick-up information: Shuttle Bus"
+       }
+      },
+      "supplier": {
+       "name": "Payless",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/1811_logo_200.png",
+       "rating": {
+        "score": "8.3",
+        "description": "Very good",
+        "reviewCountText": "389 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Payless as 8.3 out of 10, Very good."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$220",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $220 "
+      }
+     }
+    },
+    {
+     "type": "CAR_CARD",
+     "content": {
+      "badges": [
+       {
+        "id": "free-cancellation-constructive",
+        "type": "CONSTRUCTIVE",
+        "text": "Free cancellation",
+        "variation": "DEFAULT"
+       }
+      ],
+      "title": "Ford Transit  ",
+      "subtitle": "or similar minivan",
+      "specs": "12 seats | 4 doors",
+      "location": {
+       "pickup": {
+        "location": "Phoenix Sky Harbor International Airport",
+        "detail": "In Terminal",
+        "accessibility": "Pick-up information: In Terminal"
+       }
+      },
+      "supplier": {
+       "name": "Payless",
+       "logoUrl": "https://cdn.rcstatic.com/sp/images/suppliers/418_logo_200.png",
+       "rating": {
+        "score": "7.1",
+        "description": "Good",
+        "reviewCountText": "1,122 reviews"
+       },
+       "accessibility": "At this location, our customers have rated Payless as 7.1 out of 10, Good."
+      },
+      "pricing": {
+       "finalPriceDisplay": "$242",
+       "durationText": "Price for 2 days",
+       "accessibility": "Price for 2 days, Now $242 "
+      }
+     }
+    }
+   ]
+  }
+ }
+}

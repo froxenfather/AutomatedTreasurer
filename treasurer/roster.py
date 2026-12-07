@@ -57,3 +57,14 @@ def pick_drivers(path: str, going: list[str], vehicles: int) -> dict:
         "enough_drivers": len(drivers) == vehicles,
         "missing_drivers": vehicles - len(drivers),
     }
+
+
+def drivers_on_trip(path: str, going: list[str] | None = None) -> list[str]:
+    """Approved Drivers who are going: players and coaches alike (coaches may drive, though they
+    are never on the roster file). `going` is 'First Last' of everyone on the trip; None means
+    every player (we can't know which coaches are going), like build_roster."""
+    if going is None:
+        on_trip = {_norm(_name(p)) for p in _rows(path, "Player Information")}
+    else:
+        on_trip = {_norm(n) for n in going}
+    return [n for n in (_name(r) for r in _rows(path, "Approved Drivers")) if _norm(n) in on_trip]

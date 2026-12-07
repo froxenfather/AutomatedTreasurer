@@ -1,0 +1,259 @@
+{
+ "status": true,
+ "message": "Success",
+ "timestamp": 1796605155656,
+ "data": {
+  "itineraries": {
+   "topFlights": [
+    {
+     "departure_time": "20-03-2027 01:11 PM",
+     "arrival_time": "20-03-2027 02:11 PM",
+     "duration": {
+      "raw": 120,
+      "text": "2 hr 0 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 13:11"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 14:11"
+       },
+       "duration": {
+        "raw": 120,
+        "text": "2 hr 0 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 1885"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIkY5IiwiMTg4NSJdXV0sWyIyMDI3LTAzLTIyIiwiUEhYIiwiREVOIixbXV1d"
+    },
+    {
+     "departure_time": "20-03-2027 01:25 PM",
+     "arrival_time": "20-03-2027 02:30 PM",
+     "duration": {
+      "raw": 125,
+      "text": "2 hr 5 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 13:25"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 14:30"
+       },
+       "duration": {
+        "raw": 125,
+        "text": "2 hr 5 min"
+       },
+       "airline": "United",
+       "flight_number": "UA 631"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 345,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIlVBIiwiNjMxIl1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtdXV0="
+    },
+    {
+     "departure_time": "20-03-2027 05:15 PM",
+     "arrival_time": "20-03-2027 06:10 PM",
+     "duration": {
+      "raw": 115,
+      "text": "1 hr 55 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 17:15"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 18:10"
+       },
+       "duration": {
+        "raw": 115,
+        "text": "1 hr 55 min"
+       },
+       "airline": "Southwest",
+       "flight_number": "WN 3846"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 1,
+      "checked": 0
+     },
+     "price": 423,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIldOIiwiMzg0NiJdXV0sWyIyMDI3LTAzLTIyIiwiUEhYIiwiREVOIixbXV1d"
+    }
+   ],
+   "otherFlights": [
+    {
+     "departure_time": "20-03-2027 03:45 PM",
+     "arrival_time": "20-03-2027 04:43 PM",
+     "duration": {
+      "raw": 118,
+      "text": "1 hr 58 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 15:45"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 16:43"
+       },
+       "duration": {
+        "raw": 118,
+        "text": "1 hr 58 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 2105"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIkY5IiwiMjEwNSJdXV0sWyIyMDI3LTAzLTIyIiwiUEhYIiwiREVOIixbXV1d"
+    },
+    {
+     "departure_time": "20-03-2027 06:31 PM",
+     "arrival_time": "20-03-2027 07:33 PM",
+     "duration": {
+      "raw": 122,
+      "text": "2 hr 2 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 18:31"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 19:33"
+       },
+       "duration": {
+        "raw": 122,
+        "text": "2 hr 2 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 4765"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIkY5IiwiNDc2NSJdXV0sWyIyMDI3LTAzLTIyIiwiUEhYIiwiREVOIixbXV1d"
+    },
+    {
+     "departure_time": "20-03-2027 10:29 PM",
+     "arrival_time": "20-03-2027 11:29 PM",
+     "duration": {
+      "raw": 120,
+      "text": "2 hr 0 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-20 22:29"
+       },
+       "arrival_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-20 23:29"
+       },
+       "duration": {
+        "raw": 120,
+        "text": "2 hr 0 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 4753"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "next_token": "W1sxLDEsWyIxIiwwLDAsMF0sW11dLFsiMjAyNy0wMy0yMCIsIkRFTiIsIlBIWCIsW1siREVOIiwiMjAyNy0wMy0yMCIsIlBIWCIsIkY5IiwiNDc1MyJdXV0sWyIyMDI3LTAzLTIyIiwiUEhYIiwiREVOIixbXV1d"
+    }
+   ]
+  }
+ }
+}

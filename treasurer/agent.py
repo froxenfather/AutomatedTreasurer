@@ -1,4 +1,7 @@
-"""Minimal Claude tool-use loop. Run: python -m treasurer.agent "your question" """
+"""Minimal Claude tool-use loop.
+One question: python -m treasurer.agent "your question"
+Conversation:  python -m treasurer.agent --chat
+"""
 from __future__ import annotations
 
 import sys
@@ -16,7 +19,14 @@ SYSTEM = """You are an assistant to the treasurer of a Colorado School of Mines 
 Jobs: (1) answer budget/affordability questions, (2) draft travel itineraries with cost.
 
 Rules:
-- Prices from estimate_* tools are ESTIMATES, not quotes. Always label them as estimates
+- For hotels, flights, rental vehicles and mileage use the research_* tools (live data), not the
+  rough estimate_* tools. Each returns options plus a recommendation and why: show the options,
+  say which is recommended and why, and let the treasurer choose. Say when a field is missing
+  (hotel phone and the hotels.com link are always left for the treasurer; breakfast may be unknown).
+- For rental vehicles pass `going` with everyone on the trip, players AND coaches (coaches may
+  drive, but are never on the roster file). Fewer vehicles are preferred. If the recommendation has
+  `enough_drivers` false, say there are not enough Approved Drivers and do not proceed with it.
+- Prices from estimate_* and research_* tools are ESTIMATES, not quotes. Always label them as estimates
   with their low-high range, and give the verify_url so the treasurer can confirm the real
   price. Hotels must be booked via hotels.com and rental cars via enterprise.com.
 - Never claim to have booked or submitted anything. Everything is a draft for human review.
@@ -27,6 +37,13 @@ Rules:
 - Before drafting an itinerary, call check_trip_details. Ask exactly its `questions` and
   `confirm` items, and don't draft until `complete` is true. Never guess a required field
   without listing it in `guessed`.
+- Total a trip only with trip_cost, using the HIGH end of each estimate range, and copy its
+  `funds_answer` into the form's "enough funds?" question.
+- Write the itinerary only with build_itinerary, after check_trip_details is complete. Show
+  the treasurer its Markdown and point out every `TODO: verify`.
+- After build_itinerary, call request_review, show the treasurer the itinerary, and wait. Only call
+  approve_itinerary with their exact reply when they answer 'approve'. If they want changes, call
+  request_changes and redo the step it names. Never call the itinerary final without approval.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:
@@ -47,9 +64,10 @@ Budget:
 """
 
 
-def run(question: str, max_turns: int = 10) -> str:
+def reply(messages: list, max_turns: int = 10) -> str:
+    """Run the tool loop on `messages` (appended to in place, so history carries over) and
+    return the assistant's text."""
     client = anthropic.Anthropic()
-    messages = [{"role": "user", "content": question}]
     for _ in range(max_turns):
         resp = client.messages.create(
             model=MODEL, max_tokens=MAX_TOKENS, output_config={"effort": EFFORT},
@@ -71,5 +89,29 @@ def run(question: str, max_turns: int = 10) -> str:
     return "Stopped: too many tool turns."
 
 
+def run(question: str, max_turns: int = 10) -> str:
+    return reply([{"role": "user", "content": question}], max_turns)
+
+
+def chat() -> None:
+    """Terminal chat that keeps the conversation, so follow-up questions and 'approve' work."""
+    messages: list = []
+    print("Treasurer chat. Type 'quit' to exit.")
+    while True:
+        try:
+            text = input("\nyou> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if text.lower() in ("quit", "exit"):
+            break
+        if not text:
+            continue
+        messages.append({"role": "user", "content": text})
+        print("\n" + reply(messages))
+
+
 if __name__ == "__main__":
-    print(run(" ".join(sys.argv[1:]) or "Can we afford a $250 tent?"))
+    if sys.argv[1:] == ["--chat"]:
+        chat()
+    else:
+        print(run(" ".join(sys.argv[1:]) or "Can we afford a $250 tent?"))

@@ -1,0 +1,39 @@
+{
+ "status": true,
+ "message": "Success",
+ "timestamp": 1796605654883,
+ "data": [
+  {
+   "name": "Phoenix Sky Harbor International Airport",
+   "type": "airport",
+   "location_id": null,
+   "city_id": null,
+   "coordinates": {
+    "latitude": 33.43579864501953,
+    "longitude": -112.00900268554688
+   },
+   "city": "Phoenix",
+   "country": "United States",
+   "iata_code": "PHX",
+   "title": "Phoenix Sky Harbor International Airport",
+   "subtitle": "Phoenix, Arizona, United States",
+   "icon": "bui_transport_airplane"
+  },
+  {
+   "name": "Sky Harbor Airport Inn",
+   "type": null,
+   "location_id": null,
+   "city_id": null,
+   "coordinates": {
+    "latitude": 33.423828125,
+    "longitude": -111.97906494140625
+   },
+   "city": "Phoenix",
+   "country": "United States",
+   "iata_code": null,
+   "title": "Sky Harbor Airport Inn",
+   "subtitle": "Phoenix, Arizona, United States",
+   "icon": "bui_geo_pin"
+  }
+ ]
+}
