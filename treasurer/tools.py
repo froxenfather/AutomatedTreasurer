@@ -12,6 +12,7 @@ from .estimators import get_estimator
 from .club import load_club_config
 from .intake import REQUIRED, check_trip_details
 from .itinerary import build_itinerary
+from .mileage import research_mileage
 from .money import format_money
 from . import review
 from .roster import build_roster, pick_drivers, write_roster
@@ -165,6 +166,20 @@ TOOLS = [
         },
     },
     {
+        "name": "research_mileage",
+        "description": "Driving distance from campus to the destination (form section 5, Mileage to "
+                       "Destination). Returns route options, a recommendation with why, and a map link "
+                       "to verify. Origin defaults to the club's home city.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "destination": {"type": "string", "description": "Facility/city/zip, e.g. 'Boulder, CO 80309'"},
+                "origin": {"type": "string", "description": "Optional; defaults to the club's home city"},
+            },
+            "required": ["destination"],
+        },
+    },
+    {
         "name": "estimate_flights",
         "description": "ESTIMATE round-trip flight cost. Not a real quote; returns a range and a link to verify.",
         "input_schema": {
@@ -248,6 +263,8 @@ def run_tool(name: str, args: dict) -> str:
             out["roster_file"] = write_roster(out["roster"], ROSTER_PATH)
             if args.get("vehicles"):
                 out.update(pick_drivers(BUDGET_PATH, going or [], args["vehicles"]))
+        elif name == "research_mileage":
+            out = research_mileage(args.get("origin") or load_club_config()["home_city"], args["destination"])
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()
