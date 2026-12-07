@@ -4,13 +4,11 @@ Every estimator returns an Estimate. Estimates are guidelines only: Mines requir
 hotels.com / enterprise.com as the source of truth, so each result carries a
 `verify_url` the treasurer uses for the manual cross-check.
 
-Providers are swappable. `RoughEstimator` needs no API key (rule-of-thumb numbers,
-low confidence). To add a live provider, subclass `Estimator` and register it in
-`get_estimator()`.
+These rule-of-thumb numbers are the offline fallback. Live data comes from the research tools
+(hotels.py, flights.py, vehicles.py, mileage.py), which use RapidAPI.
 """
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field, asdict
 from datetime import date
 from urllib.parse import quote_plus
@@ -95,30 +93,5 @@ class RoughEstimator(Estimator):
         )
 
 
-class RapidApiEstimator(Estimator):
-    """Placeholder for a live provider (e.g. a free-tier RapidAPI travel API).
-
-    Endpoints/response shapes differ per API, so this is intentionally not
-    implemented until a specific API is chosen and its docs are read. Until then
-    it falls back to the rough estimator so the agent keeps working.
-    """
-
-    name = "rapidapi"
-
-    def __init__(self, api_key: str):
-        self.api_key = api_key
-        self._fallback = RoughEstimator()
-
-    def flight(self, *a, **k):
-        return self._fallback.flight(*a, **k)
-
-    def hotel(self, *a, **k):
-        return self._fallback.hotel(*a, **k)
-
-    def car(self, *a, **k):
-        return self._fallback.car(*a, **k)
-
-
 def get_estimator() -> Estimator:
-    key = os.environ.get("RAPIDAPI_KEY")
-    return RapidApiEstimator(key) if key else RoughEstimator()
+    return RoughEstimator()

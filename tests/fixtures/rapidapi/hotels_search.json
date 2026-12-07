@@ -1,0 +1,308 @@
+{
+ "status": true,
+ "message": "Success",
+ "timestamp": 1796605134220,
+ "data": {
+  "hotels": [
+   {
+    "hotel_id": 23065,
+    "property": {
+     "accuratePropertyClass": 4,
+     "checkin": {
+      "fromTime": "16:00",
+      "untilTime": "00:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "00:00",
+      "untilTime": "11:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 23065,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "isPreferredPlus": true,
+     "latitude": 40.01941904336063,
+     "longitude": -105.27928948402405,
+     "mainPhotoId": 150498786,
+     "name": "Hotel Boulderado",
+     "optOutFromGalleryChanges": 0,
+     "position": 0,
+     "priceBreakdown": {
+      "benefitBadges": [],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$1,628",
+       "currency": "USD",
+       "value": 1627.5504
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 4,
+     "qualityClass": 0,
+     "rankingPosition": 0,
+     "recommendedUnitsConfigurationLabel": "<b>1 private suite \u2022 2 hotel rooms</b>: 5\u00a0beds \u2022 3\u00a0bedrooms \u2022 1\u00a0living room \u2022 1\u00a0bathroom",
+     "reviewCount": 629,
+     "reviewScore": 8.9,
+     "reviewScoreWord": "Fabulous",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   },
+   {
+    "hotel_id": 489301,
+    "property": {
+     "accuratePropertyClass": 4,
+     "checkin": {
+      "fromTime": "16:00",
+      "untilTime": "23:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "00:00",
+      "untilTime": "11:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 489301,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "latitude": 40.01439451302131,
+     "longitude": -105.2684211730957,
+     "mainPhotoId": 74670113,
+     "name": "Basecamp Boulder",
+     "optOutFromGalleryChanges": 0,
+     "position": 1,
+     "priceBreakdown": {
+      "benefitBadges": [
+       {
+        "explanation": "Mobile-only price",
+        "identifier": "Mobile Rate",
+        "text": "Mobile-only price",
+        "variant": "constructive"
+       }
+      ],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$994",
+       "currency": "USD",
+       "value": 994.1946000000002
+      },
+      "strikethroughPrice": {
+       "amountRounded": "US$1,187",
+       "currency": "USD",
+       "value": 1187.3939
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 4,
+     "qualityClass": 0,
+     "rankingPosition": 1,
+     "recommendedUnitsConfigurationLabel": "<b>3 hotel rooms</b>: 5\u00a0beds",
+     "reviewCount": 709,
+     "reviewScore": 8.2,
+     "reviewScoreWord": "Very good",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   },
+   {
+    "hotel_id": 1357884,
+    "property": {
+     "accuratePropertyClass": 2,
+     "checkin": {
+      "fromTime": "15:00",
+      "untilTime": "22:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "08:00",
+      "untilTime": "11:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 1357884,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "latitude": 40.01674181727273,
+     "longitude": -105.32496631719664,
+     "mainPhotoId": 139115326,
+     "name": "A-Lodge Boulder",
+     "optOutFromGalleryChanges": 0,
+     "position": 2,
+     "priceBreakdown": {
+      "benefitBadges": [],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$709",
+       "currency": "USD",
+       "value": 708.9074
+      },
+      "strikethroughPrice": {
+       "amountRounded": "US$765",
+       "currency": "USD",
+       "value": 764.7573804000002
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 2,
+     "qualityClass": 0,
+     "rankingPosition": 2,
+     "recommendedUnitsConfigurationLabel": "<b>2 private suites \u2022 1 bed in dormitory</b>: 5\u00a0beds \u2022 4\u00a0bedrooms \u2022 2\u00a0living rooms \u2022 2\u00a0bathrooms",
+     "reviewCount": 618,
+     "reviewScore": 8.6,
+     "reviewScoreWord": "Fabulous",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   },
+   {
+    "hotel_id": 188067,
+    "property": {
+     "accuratePropertyClass": 4,
+     "checkin": {
+      "fromTime": "16:00",
+      "untilTime": "00:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "00:00",
+      "untilTime": "11:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 188067,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "latitude": 40.061301288583614,
+     "longitude": -105.28286903572082,
+     "mainPhotoId": 733392496,
+     "name": "Comfort Inn & Suites Boulder",
+     "optOutFromGalleryChanges": 1,
+     "position": 3,
+     "priceBreakdown": {
+      "benefitBadges": [],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$797",
+       "currency": "USD",
+       "value": 797.4143000000001
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 4,
+     "qualityClass": 0,
+     "rankingPosition": 3,
+     "recommendedUnitsConfigurationLabel": "<b>3 hotel rooms</b>: 6\u00a0beds",
+     "reviewCount": 361,
+     "reviewScore": 8,
+     "reviewScoreWord": "Very good",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   },
+   {
+    "hotel_id": 1299578,
+    "property": {
+     "accuratePropertyClass": 3,
+     "checkin": {
+      "fromTime": "15:00",
+      "untilTime": "00:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "00:00",
+      "untilTime": "12:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 1299578,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "latitude": 40.02422634098116,
+     "longitude": -105.25178152631997,
+     "mainPhotoId": 649172208,
+     "name": "Hyatt Place Boulder Pearl Street",
+     "optOutFromGalleryChanges": 1,
+     "position": 4,
+     "priceBreakdown": {
+      "benefitBadges": [],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$1,207",
+       "currency": "USD",
+       "value": 1206.9159
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 3,
+     "qualityClass": 0,
+     "rankingPosition": 4,
+     "recommendedUnitsConfigurationLabel": "<b>3 hotel rooms</b>: 7\u00a0beds",
+     "reviewCount": 579,
+     "reviewScore": 8.5,
+     "reviewScoreWord": "Very good",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   },
+   {
+    "hotel_id": 2598413,
+    "property": {
+     "accuratePropertyClass": 4,
+     "checkin": {
+      "fromTime": "16:00",
+      "untilTime": "00:00"
+     },
+     "checkinDate": "2027-03-20",
+     "checkout": {
+      "fromTime": "00:00",
+      "untilTime": "12:00"
+     },
+     "checkoutDate": "2027-03-22",
+     "countryCode": "us",
+     "currency": "USD",
+     "id": 2598413,
+     "isFirstPage": true,
+     "isPreferred": true,
+     "latitude": 40.017047,
+     "longitude": -105.261131,
+     "mainPhotoId": 520915085,
+     "name": "Residence Inn by Marriott Boulder Canyon Boulevard",
+     "optOutFromGalleryChanges": 0,
+     "position": 5,
+     "priceBreakdown": {
+      "benefitBadges": [],
+      "chargesInfo": "Includes taxes and charges",
+      "grossPrice": {
+       "amountRounded": "US$1,647",
+       "currency": "USD",
+       "value": 1646.7339
+      },
+      "taxExceptions": []
+     },
+     "propertyClass": 4,
+     "qualityClass": 0,
+     "rankingPosition": 5,
+     "recommendedUnitsConfigurationLabel": "<b>3 entire studios</b>: 6\u00a0beds \u2022 3\u00a0bedrooms \u2022 3\u00a0bathrooms",
+     "reviewCount": 207,
+     "reviewScore": 8.9,
+     "reviewScoreWord": "Fabulous",
+     "ufi": 20017143,
+     "wishlistName": "Boulder"
+    }
+   }
+  ],
+  "meta": [
+   {
+    "title": "23 properties"
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "status": true,
+ "data": {
+  "hotel_id": 23065,
+  "hotel_name": "Hotel Boulderado",
+  "url": "https://www.booking.com/hotel/us/boulderado.html",
+  "address": "2115 13th Street",
+  "zip": "CO 80302",
+  "city_trans": "Boulder",
+  "hotel_include_breakfast": 0,
+  "composite_price_breakdown": {
+   "gross_amount_per_night": {
+    "currency": "USD",
+    "value": 192,
+    "amount_rounded": "US$192",
+    "amount_unrounded": "US$192"
+   }
+  },
+  "block": [
+   {
+    "room_name": "Double Room",
+    "breakfast_included": 0
+   }
+  ]
+ }
+}

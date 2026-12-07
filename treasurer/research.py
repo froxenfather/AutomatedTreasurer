@@ -6,6 +6,7 @@ verify prices on the real site, so a result carries a `verify_url` where one app
 from __future__ import annotations
 
 import json
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, field, asdict
 
@@ -32,3 +33,26 @@ def fetch_json(url: str, timeout: float = 15) -> dict | list:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.load(resp)
+
+
+BOOKING_HOST = "booking-com15.p.rapidapi.com"        # Booking.com by DataCrawler
+FLIGHTS_HOST = "google-flights2.p.rapidapi.com"      # Google Flights by DataCrawler
+
+
+def rapid_get(host: str, path: str, **params) -> dict:
+    """Call a RapidAPI endpoint. One RAPIDAPI_KEY works for every API you are subscribed to.
+    Tests pass their own `fetch(host, path, **params)` returning saved samples instead."""
+    import os
+    from urllib.parse import urlencode
+    key = os.environ.get("RAPIDAPI_KEY")
+    if not key:
+        raise RuntimeError("RAPIDAPI_KEY is not set (put it in .env).")
+    req = urllib.request.Request(f"https://{host}{path}?{urlencode(params)}",
+                                 headers={"x-rapidapi-key": key, "x-rapidapi-host": host,
+                                          "User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.load(resp)
+    except urllib.error.HTTPError as e:
+        hint = " (subscribe to this API on RapidAPI)" if e.code in (401, 403) else ""
+        raise RuntimeError(f"{host}{path} returned HTTP {e.code}{hint}") from None

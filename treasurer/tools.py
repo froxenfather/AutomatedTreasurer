@@ -12,10 +12,13 @@ from .estimators import get_estimator
 from .club import load_club_config
 from .intake import REQUIRED, check_trip_details
 from .itinerary import build_itinerary
+from .flights import research_flights
+from .hotels import research_hotels
 from .mileage import research_mileage
+from .vehicles import research_vehicles
 from .money import format_money
 from . import review
-from .roster import build_roster, pick_drivers, write_roster
+from .roster import build_roster, drivers_on_trip, pick_drivers, write_roster
 
 BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
 RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
@@ -180,6 +183,65 @@ TOOLS = [
         },
     },
     {
+        "name": "research_hotels",
+        "description": "Live hotel options (name, address, rate per room per night, room type, whether "
+                       "breakfast is included) with a recommendation and why. Prefer this to "
+                       "estimate_hotel. No phone number is available; the treasurer finds the phone "
+                       "and hotels.com link manually.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "city": {"type": "string"},
+                "check_in": {"type": "string", "description": "YYYY-MM-DD"},
+                "check_out": {"type": "string", "description": "YYYY-MM-DD"},
+                "rooms": {"type": "integer"},
+                "adults": {"type": "integer", "description": "Number of people staying"},
+                "prefer_breakfast": {"type": "boolean", "description": "Prefer hotels with breakfast (default true)"},
+            },
+            "required": ["city", "check_in", "check_out", "rooms", "adults"],
+        },
+    },
+    {
+        "name": "research_flights",
+        "description": "Live round-trip flight options (airline, flight numbers, rate per ticket, "
+                       "returning flight for the recommended one) with a recommendation and why. "
+                       "Prefer this to estimate_flights.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "origin": {"type": "string", "description": "Airport code, e.g. DEN"},
+                "destination": {"type": "string", "description": "Airport code, e.g. PHX"},
+                "depart": {"type": "string", "description": "YYYY-MM-DD"},
+                "return_date": {"type": "string", "description": "YYYY-MM-DD"},
+                "travelers": {"type": "integer"},
+            },
+            "required": ["origin", "destination", "depart", "return_date", "travelers"],
+        },
+    },
+    {
+        "name": "research_vehicles",
+        "description": "Live rental vehicle options mapped to the form's types (Compact, Full Size, "
+                       "Minivan, Large SUV, 12-Passenger Van): price per vehicle, vehicles needed for the "
+                       "headcount, total, with a recommendation and why. Prefer this to estimate_rental_car. "
+                       "Must still be booked through enterprise.com. Prefers fewer vehicles and only "
+                       "recommends options with enough Approved Drivers going (coaches may drive).",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "place": {"type": "string", "description": "Pickup place, e.g. 'Phoenix Sky Harbor Airport'"},
+                "pickup": {"type": "string", "description": "YYYY-MM-DD"},
+                "dropoff": {"type": "string", "description": "YYYY-MM-DD"},
+                "travelers": {"type": "integer", "description": "Headcount to seat"},
+                "going": {"type": "array", "items": {"type": "string"},
+                          "description": "'First Last' of everyone on the trip, players AND coaches "
+                                         "(same list as build_roster). Omit for every player. Used to "
+                                         "check there are enough Approved Drivers, one per vehicle; "
+                                         "coaches may drive."},
+            },
+            "required": ["place", "pickup", "dropoff", "travelers"],
+        },
+    },
+    {
         "name": "estimate_flights",
         "description": "ESTIMATE round-trip flight cost. Not a real quote; returns a range and a link to verify.",
         "input_schema": {
@@ -265,6 +327,15 @@ def run_tool(name: str, args: dict) -> str:
                 out.update(pick_drivers(BUDGET_PATH, going or [], args["vehicles"]))
         elif name == "research_mileage":
             out = research_mileage(args.get("origin") or load_club_config()["home_city"], args["destination"])
+        elif name == "research_hotels":
+            out = research_hotels(args["city"], d(args["check_in"]), d(args["check_out"]),
+                                  args["rooms"], args["adults"], args.get("prefer_breakfast", True))
+        elif name == "research_flights":
+            out = research_flights(args["origin"], args["destination"], d(args["depart"]),
+                                   d(args["return_date"]), args["travelers"])
+        elif name == "research_vehicles":
+            out = research_vehicles(args["place"], d(args["pickup"]), d(args["dropoff"]), args["travelers"],
+                                    drivers=drivers_on_trip(BUDGET_PATH, args.get("going")))
         elif name == "estimate_flights":
             out = est.flight(args["origin"], args["destination"], d(args["depart"]),
                              d(args["return_date"]), args["travelers"]).to_dict()

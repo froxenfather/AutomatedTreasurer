@@ -1,0 +1,285 @@
+{
+ "status": true,
+ "message": "Success",
+ "timestamp": 1796605188925,
+ "data": {
+  "itineraries": {
+   "topFlights": [
+    {
+     "departure_time": "22-03-2027 05:48 PM",
+     "arrival_time": "22-03-2027 08:41 PM",
+     "duration": {
+      "raw": 113,
+      "text": "1 hr 53 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 17:48"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-22 20:41"
+       },
+       "duration": {
+        "raw": 113,
+        "text": "1 hr 53 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 2142"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZ1pHT1RJeE5ESWFDd2o0d0FFUUFob0RWVk5FT0J4dytNQUIiXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJERU4iLCJGOSIsIjIxNDIiXV1dXQ=="
+    },
+    {
+     "departure_time": "22-03-2027 11:01 AM",
+     "arrival_time": "22-03-2027 01:56 PM",
+     "duration": {
+      "raw": 115,
+      "text": "1 hr 55 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 11:01"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-22 13:56"
+       },
+       "duration": {
+        "raw": 115,
+        "text": "1 hr 55 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 1376"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 259,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZ1pHT1RFek56WWFDd2lveWdFUUFob0RWVk5FT0J4d3FNb0IiXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJERU4iLCJGOSIsIjEzNzYiXV1dXQ=="
+    },
+    {
+     "departure_time": "22-03-2027 02:45 PM",
+     "arrival_time": "22-03-2027 05:36 PM",
+     "duration": {
+      "raw": 111,
+      "text": "1 hr 51 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 14:45"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-22 17:36"
+       },
+       "duration": {
+        "raw": 111,
+        "text": "1 hr 51 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 4766"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 259,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZ1pHT1RRM05qWWFDd2lveWdFUUFob0RWVk5FT0J4d3FNb0IiXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJERU4iLCJGOSIsIjQ3NjYiXV1dXQ=="
+    }
+   ],
+   "otherFlights": [
+    {
+     "departure_time": "22-03-2027 06:35 AM",
+     "arrival_time": "22-03-2027 09:31 AM",
+     "duration": {
+      "raw": 116,
+      "text": "1 hr 56 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 06:35"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-22 09:31"
+       },
+       "duration": {
+        "raw": 116,
+        "text": "1 hr 56 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 4768"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZ1pHT1RRM05qZ2FDd2o0d0FFUUFob0RWVk5FT0J4dytNQUIiXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJERU4iLCJGOSIsIjQ3NjgiXV1dXQ=="
+    },
+    {
+     "departure_time": "22-03-2027 08:38 PM",
+     "arrival_time": "22-03-2027 11:35 PM",
+     "duration": {
+      "raw": 117,
+      "text": "1 hr 57 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 20:38"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-22 23:35"
+       },
+       "duration": {
+        "raw": 117,
+        "text": "1 hr 57 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 1912"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": null,
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 247,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZ1pHT1RFNU1USWFDd2o0d0FFUUFob0RWVk5FT0J4dytNQUIiXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJERU4iLCJGOSIsIjE5MTIiXV1dXQ=="
+    },
+    {
+     "departure_time": "22-03-2027 08:03 PM",
+     "arrival_time": "23-03-2027 09:34 AM",
+     "duration": {
+      "raw": 751,
+      "text": "12 hr 31 min"
+     },
+     "flights": [
+      {
+       "departure_airport": {
+        "airport_name": "Phoenix Sky Harbor International Airport",
+        "airport_code": "PHX",
+        "time": "2027-3-22 20:03"
+       },
+       "arrival_airport": {
+        "airport_name": "Harry Reid International Airport",
+        "airport_code": "LAS",
+        "time": "2027-3-22 21:17"
+       },
+       "duration": {
+        "raw": 74,
+        "text": "1 hr 14 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 4113"
+      },
+      {
+       "departure_airport": {
+        "airport_name": "Harry Reid International Airport",
+        "airport_code": "LAS",
+        "time": "2027-3-23 06:30"
+       },
+       "arrival_airport": {
+        "airport_name": "Denver International Airport",
+        "airport_code": "DEN",
+        "time": "2027-3-23 09:34"
+       },
+       "duration": {
+        "raw": 124,
+        "text": "2 hr 4 min"
+       },
+       "airline": "Frontier",
+       "flight_number": "F9 2350"
+      }
+     ],
+     "delay": {
+      "values": false,
+      "text": 0
+     },
+     "self_transfer": false,
+     "layovers": [
+      {
+       "airport_code": "LAS",
+       "airport_name": "Harry Reid International Airport",
+       "duration_label": "9 hr 13 min",
+       "duration": 553,
+       "city": "Las Vegas"
+      }
+     ],
+     "bags": {
+      "carry_on": 0,
+      "checked": 0
+     },
+     "price": 265,
+     "stops": 0,
+     "booking_token": "W1sxLDEsWyIxIiwwLDAsMF0sWyJDalJJZEVWMVRESkJWMGRuYldOQlEwWnFhMEZDUnkwdExTMHRMUzB0Y0dwaWEzY3hOMEZCUVVGQlIzTlhRbEZSUmxoRmNXdEJFZzFHT1RReE1UTjhSamt5TXpVd0dnc0l3czRCRUFJYUExVlRSRGdjY01MT0FRPT0iXV0sWyIyMDI3LTAzLTIwIiwiREVOIiwiUEhYIixbWyJERU4iLCIyMDI3LTAzLTIwIiwiUEhYIiwiRjkiLCIxODg1Il1dXSxbIjIwMjctMDMtMjIiLCJQSFgiLCJERU4iLFtbIlBIWCIsIjIwMjctMDMtMjIiLCJMQVMiLCJGOSIsIjQxMTMiXSxbIkxBUyIsIjIwMjctMDMtMjMiLCJERU4iLCJGOSIsIjIzNTAiXV1dXQ=="
+    }
+   ]
+  }
+ }
+}

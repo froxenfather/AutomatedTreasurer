@@ -42,3 +42,21 @@ def test_tool_builds_roster_and_drivers(monkeypatch, test_workbook, tmp_path):
     assert out["roster"] == ["Archer, Ann, 20000001"]
     assert out["drivers"] == ["Ann Archer", "Dee Dunn"]
     assert (tmp_path / "roster.txt").exists()
+
+
+def test_coaches_can_drive_but_are_not_on_roster(test_workbook):
+    from treasurer.roster import drivers_on_trip
+    # Dee Dunn is a coach and an Approved Driver: she counts as a driver but is off the roster.
+    assert drivers_on_trip(test_workbook, ["Ann Archer", "Dee Dunn"]) == ["Ann Archer", "Dee Dunn"]
+    assert build_roster(test_workbook, ["Ann Archer", "Dee Dunn"])["roster"] == ["Archer, Ann, 20000001"]
+    assert drivers_on_trip(test_workbook, ["Bob Baker"]) == []  # going but not approved
+    assert drivers_on_trip(test_workbook) == ["Ann Archer"]     # no list: players only
+
+
+def test_vehicle_tool_checks_drivers_against_everyone_going(monkeypatch, test_workbook):
+    seen = {}
+    monkeypatch.setattr(tools, "BUDGET_PATH", test_workbook)
+    monkeypatch.setattr(tools, "research_vehicles", lambda *a, **k: seen.update(k) or {"ok": True})
+    tools.run_tool("research_vehicles", {"place": "x", "pickup": "2027-03-20", "dropoff": "2027-03-21",
+                                         "travelers": 3, "going": ["Ann Archer", "Dee Dunn"]})
+    assert seen["drivers"] == ["Ann Archer", "Dee Dunn"]
