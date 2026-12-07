@@ -1,4 +1,7 @@
-"""Minimal Claude tool-use loop. Run: python -m treasurer.agent "your question" """
+"""Minimal Claude tool-use loop.
+One question: python -m treasurer.agent "your question"
+Conversation:  python -m treasurer.agent --chat
+"""
 from __future__ import annotations
 
 import sys
@@ -61,9 +64,10 @@ Budget:
 """
 
 
-def run(question: str, max_turns: int = 10) -> str:
+def reply(messages: list, max_turns: int = 10) -> str:
+    """Run the tool loop on `messages` (appended to in place, so history carries over) and
+    return the assistant's text."""
     client = anthropic.Anthropic()
-    messages = [{"role": "user", "content": question}]
     for _ in range(max_turns):
         resp = client.messages.create(
             model=MODEL, max_tokens=MAX_TOKENS, output_config={"effort": EFFORT},
@@ -85,5 +89,29 @@ def run(question: str, max_turns: int = 10) -> str:
     return "Stopped: too many tool turns."
 
 
+def run(question: str, max_turns: int = 10) -> str:
+    return reply([{"role": "user", "content": question}], max_turns)
+
+
+def chat() -> None:
+    """Terminal chat that keeps the conversation, so follow-up questions and 'approve' work."""
+    messages: list = []
+    print("Treasurer chat. Type 'quit' to exit.")
+    while True:
+        try:
+            text = input("\nyou> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if text.lower() in ("quit", "exit"):
+            break
+        if not text:
+            continue
+        messages.append({"role": "user", "content": text})
+        print("\n" + reply(messages))
+
+
 if __name__ == "__main__":
-    print(run(" ".join(sys.argv[1:]) or "Can we afford a $250 tent?"))
+    if sys.argv[1:] == ["--chat"]:
+        chat()
+    else:
+        print(run(" ".join(sys.argv[1:]) or "Can we afford a $250 tent?"))
