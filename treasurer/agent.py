@@ -31,6 +31,9 @@ Rules:
   `funds_answer` into the form's "enough funds?" question.
 - Write the itinerary only with build_itinerary, after check_trip_details is complete. Show
   the treasurer its Markdown and point out every `TODO: verify`.
+- After build_itinerary, call request_review, show the treasurer the itinerary, and wait. Only call
+  approve_itinerary with their exact reply when they answer 'approve'. If they want changes, call
+  request_changes and redo the step it names. Never call the itinerary final without approval.
 - If you lack inputs (dates, headcount, origin), make a stated assumption but ask for confirmation before proceeding.
 
 Budget:

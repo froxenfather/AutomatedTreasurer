@@ -136,9 +136,9 @@ The big one, split into subtasks that can be built in parallel. The final output
       destination, funding, lodging, transportation, acknowledgements), showing only the
       conditional fields that apply. Anything unconfirmed is marked `TODO: verify`.
       Output as Markdown or Word, plus the roster file. Owner: Shiyuan
-- [ ] **3.7 Treasurer review** — show the completed itinerary and wait for an explicit
+- [x] **3.7 Treasurer review** — show the completed itinerary and wait for an explicit
       "approve" before it is treated as final (and before anything is submitted, if 3.8 is
-      built). Changes loop back to the relevant step. Owner: ___
+      built). Changes loop back to the relevant step. Owner: Jack
 - [ ] **3.8 (Optional) OreConnect form filling** — a separate agent/system: the treasurer logs into
       OreConnect themselves (we never store their password), then screen/browser automation
       (e.g. Playwright or a computer-use agent) fills each field from the approved itinerary and

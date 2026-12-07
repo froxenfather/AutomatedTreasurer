@@ -13,6 +13,7 @@ from .club import load_club_config
 from .intake import REQUIRED, check_trip_details
 from .itinerary import build_itinerary
 from .money import format_money
+from . import review
 from .roster import build_roster, pick_drivers, write_roster
 
 BUDGET_PATH = os.environ.get("BUDGET_PATH", os.path.join("data", "budget_v2.xlsx"))
@@ -20,6 +21,7 @@ RESERVE = float(os.environ.get("BUDGET_RESERVE", "0"))
 # Has real CWIDs, so it goes in output/, which git ignores.
 ROSTER_PATH = os.environ.get("ROSTER_PATH", os.path.join("output", "travel_roster.txt"))
 ITINERARY_PATH = os.environ.get("ITINERARY_PATH", os.path.join("output", "itinerary.md"))
+REVIEW_PATH = os.environ.get("REVIEW_PATH", os.path.join("output", "review.json"))
 
 SEMESTER_DESC = ("Semester the money is spent in, e.g. 'Fall 2026' or 'Spring 2027' "
                  "(Jan-May = Spring, otherwise Fall). Omit to use the current semester.")
@@ -120,6 +122,35 @@ TOOLS = [
         },
     },
     {
+        "name": "request_review",
+        "description": "Mark the saved itinerary as shown to the treasurer for review. Call after "
+                       "build_itinerary, show them the Markdown, then wait. It is NOT final yet.",
+        "input_schema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "approve_itinerary",
+        "description": "Record the treasurer's approval. Pass their reply word for word; it only counts "
+                       "if it is exactly 'approve'. Never call this on your own or for anything else.",
+        "input_schema": {
+            "type": "object",
+            "properties": {"treasurer_reply": {"type": "string", "description": "The treasurer's exact reply"}},
+            "required": ["treasurer_reply"],
+        },
+    },
+    {
+        "name": "request_changes",
+        "description": "The treasurer wants changes. Returns which step to redo; then rebuild the "
+                       "itinerary and call request_review again.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "section": {"type": "integer", "description": "Itinerary section 1-6 the change affects"},
+                "note": {"type": "string", "description": "What they want changed"},
+            },
+            "required": ["section", "note"],
+        },
+    },
+    {
         "name": "build_roster",
         "description": "Write the travel roster file (players only, 'Last, First, CWID') and, if vehicles "
                        "is given, pick one driver per vehicle from Approved Drivers who are on the trip.",
@@ -202,6 +233,15 @@ def run_tool(name: str, args: dict) -> str:
             with open(ITINERARY_PATH, "w", encoding="utf-8") as f:
                 f.write(text)
             out = {"itinerary_file": ITINERARY_PATH, "itinerary": text}
+        elif name in ("request_review", "approve_itinerary", "request_changes"):
+            with open(ITINERARY_PATH, encoding="utf-8") as f:
+                text = f.read()
+            if name == "request_review":
+                out = review.request_review(REVIEW_PATH, text)
+            elif name == "approve_itinerary":
+                out = review.approve(REVIEW_PATH, text, args["treasurer_reply"])
+            else:
+                out = review.request_changes(REVIEW_PATH, text, args["section"], args["note"])
         elif name == "build_roster":
             going = args.get("going")
             out = build_roster(BUDGET_PATH, going)
