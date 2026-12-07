@@ -1,3 +1,5 @@
 .env
 __pycache__/
 *.pyc
+output/
+data/club_config.local.json
