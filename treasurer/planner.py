@@ -696,7 +696,7 @@ class Plan:
 
         self.draft_unpicked = self.unpicked()
         self.draft_quote = quote
-        warnings =([f"Not picked yet: {', '.join(self.draft_unpicked)}."]
+        warnings = ([f"Not picked yet: {', '.join(self.draft_unpicked)}."]
                     if self.draft_unpicked else [])
         deadline = check_deadline(self.depart, self.today)
         if deadline["too_late"]:
