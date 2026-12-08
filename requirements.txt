@@ -1,5 +1,6 @@
 anthropic
 openpyxl
+mcp      # Claude Code tool server (treasurer/mcp_server.py)
 pytest
 # web front end
 fastapi
