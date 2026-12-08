@@ -1,3 +1,8 @@
 anthropic
 openpyxl
 pytest
+# web front end
+fastapi
+uvicorn
+markdown-it-py
+httpx    # used by the web tests (fastapi.testclient)

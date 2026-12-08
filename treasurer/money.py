@@ -7,7 +7,7 @@ MONEY_KEYS = {
     "equipment", "other_expenses", "tournament_expenses", "total_expenses", "ending_balance",
     "total", "required_reserve", "cost", "replaces_existing_estimate", "net_change_to_plan",
     "headroom_before", "remaining_after", "estimated_ending_before", "estimated_ending_after",
-    "low", "high",
+    "low", "high", "cash_on_hand",
     "registration", "lodging", "transport", "flights",
     # Tournament cost columns, named as in the Tournaments tab.
     "Bid Fee", "Hotels", "Rental Cars", "Coach Flights", "CSC", "Other",

@@ -64,14 +64,18 @@ Budget:
 """
 
 
-def reply(messages: list, max_turns: int = 10) -> str:
+def reply(messages: list, max_turns: int = 10, *, system: str | None = None,
+          tools: list | None = None, runner=None) -> str:
     """Run the tool loop on `messages` (appended to in place, so history carries over) and
-    return the assistant's text."""
+    return the assistant's text. The web app passes its own `system`, `tools` and `runner`."""
+    system = SYSTEM if system is None else system
+    tools = TOOLS if tools is None else tools
+    runner = run_tool if runner is None else runner
     client = anthropic.Anthropic()
     for _ in range(max_turns):
         resp = client.messages.create(
             model=MODEL, max_tokens=MAX_TOKENS, output_config={"effort": EFFORT},
-            system=SYSTEM, tools=TOOLS, messages=messages,
+            system=system, tools=tools, messages=messages,
         )
         messages.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason == "refusal":
@@ -81,7 +85,7 @@ def reply(messages: list, max_turns: int = 10) -> str:
         if resp.stop_reason != "tool_use":
             return "".join(b.text for b in resp.content if b.type == "text")
         results = [
-            {"type": "tool_result", "tool_use_id": b.id, "content": run_tool(b.name, b.input)}
+            {"type": "tool_result", "tool_use_id": b.id, "content": runner(b.name, b.input)}
             for b in resp.content
             if b.type == "tool_use"
         ]

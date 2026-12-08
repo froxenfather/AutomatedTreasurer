@@ -40,25 +40,31 @@ def _price(text: str) -> float | None:
     return float(m.group().replace(",", "")) if m else None
 
 
-def research_vehicles(place: str, pickup: date, dropoff: date, travelers: int,
-                      pickup_time: str = "10:00", dropoff_time: str = "10:00",
-                      drivers: list[str] | None = None, vehicle_penalty: float = VEHICLE_PENALTY,
-                      fetch=None) -> dict:
-    """`drivers` = Approved Drivers who are going, coaches included (see roster.drivers_on_trip).
-    When given, each option is checked against it and options without enough drivers are not
-    recommended. None skips the check."""
+def search_listings(place: str, pickup: date, dropoff: date, travelers: int,
+                    pickup_time: str = "10:00", dropoff_time: str = "10:00",
+                    driver_age: int = 30, fetch=None,
+                    near: tuple[float, float] | None = None) -> list[dict]:
+    """Every listing that maps to a form vehicle type, with the vehicles the group needs.
+
+    `near` is where the place really is, e.g. an airport's position. Matches elsewhere are
+    ignored, and if none is close the search is made around `near` itself."""
     fetch = fetch or research.rapid_get
     dest = fetch(BOOKING_HOST, "/api/v2/cars/searchDestination", term=place).get("data") or []
-    if not dest:
+    points = [(d["coordinates"]["latitude"], d["coordinates"]["longitude"]) for d in dest]
+    if near:
+        lat, lon = next((p for p in points
+                         if abs(p[0] - near[0]) < 0.1 and abs(p[1] - near[1]) < 0.1), near)
+    elif points:
+        lat, lon = points[0]
+    else:
         raise ValueError(f"No rental location found for {place!r}.")
-    lat, lon = dest[0]["coordinates"]["latitude"], dest[0]["coordinates"]["longitude"]
     res = fetch(BOOKING_HOST, "/api/v2/cars/searchCarRentals", pick_up_latitude=lat, pick_up_longitude=lon,
                 drop_off_latitude=lat, drop_off_longitude=lon, pick_up_date=pickup.isoformat(),
                 drop_off_date=dropoff.isoformat(), pick_up_time=pickup_time, drop_off_time=dropoff_time,
-                driver_age=30, currency_code="USD")
+                driver_age=driver_age, currency_code="USD")
     items = ((res.get("data") or {}).get("content") or {}).get("items") or []
 
-    cheapest: dict[str, dict] = {}
+    listings: list[dict] = []
     for it in items:
         if it.get("type") != "CAR_CARD":
             continue
@@ -68,16 +74,32 @@ def research_vehicles(place: str, pickup: date, dropoff: date, travelers: int,
         kind = classify(c.get("subtitle"), seats)
         if not kind or not seats or price is None:
             continue
-        if kind not in cheapest or price < cheapest[kind]["price_per_vehicle"]:
-            vehicles = math.ceil(travelers / seats)
-            cheapest[kind] = {
-                "vehicle_type": kind, "example": f"{c['title'].strip()} {c.get('subtitle', '')}".strip(),
-                "supplier": c["supplier"]["name"], "seats": seats,
-                "price_per_vehicle": price, "vehicles_needed": vehicles,
-                "total": round(price * vehicles, 2), "days": max((dropoff - pickup).days, 1),
-                "pickup_location": (c.get("location", {}).get("pickup") or {}).get("location"),
-                "free_cancellation": any("cancellation" in b.get("text", "").lower() for b in c.get("badges", [])),
-            }
+        vehicles = math.ceil(travelers / seats)
+        where = c.get("location", {}).get("pickup") or {}
+        listings.append({
+            "vehicle_type": kind, "example": f"{c['title'].strip()} {c.get('subtitle', '')}".strip(),
+            "supplier": c["supplier"]["name"], "seats": seats,
+            "price_per_vehicle": price, "vehicles_needed": vehicles,
+            "total": round(price * vehicles, 2), "days": max((dropoff - pickup).days, 1),
+            "pickup_location": where.get("location"),
+            "pickup_detail": where.get("detail"),   # "In Terminal", "Shuttle Bus", "Downtown"
+            "free_cancellation": any("cancellation" in b.get("text", "").lower() for b in c.get("badges", [])),
+        })
+    return listings
+
+
+def research_vehicles(place: str, pickup: date, dropoff: date, travelers: int,
+                      pickup_time: str = "10:00", dropoff_time: str = "10:00",
+                      drivers: list[str] | None = None, vehicle_penalty: float = VEHICLE_PENALTY,
+                      fetch=None) -> dict:
+    """`drivers` = Approved Drivers who are going, coaches included (see roster.drivers_on_trip).
+    When given, each option is checked against it and options without enough drivers are not
+    recommended. None skips the check."""
+    cheapest: dict[str, dict] = {}
+    for o in search_listings(place, pickup, dropoff, travelers, pickup_time, dropoff_time, fetch=fetch):
+        kind = o["vehicle_type"]
+        if kind not in cheapest or o["price_per_vehicle"] < cheapest[kind]["price_per_vehicle"]:
+            cheapest[kind] = o
     options = sorted(cheapest.values(), key=lambda o: o["total"])
     for o in options:
         o["drivers_available"] = None if drivers is None else len(drivers)

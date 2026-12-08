@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasurer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="brand"><span class="mark">✻</span> Treasurer</span>
+  <nav class="switch" role="tablist">
+    <button role="tab" data-mode="budget" aria-selected="true">Budget questions</button>
+    <button role="tab" data-mode="planner" aria-selected="false">Plan a tournament</button>
+  </nav>
+  <button id="new-chat" class="quiet">New chat</button>
+</header>
+<div id="banner" class="banner" hidden></div>
+
+<!-- ------------------------------------------------------------------ budget mode -->
+<main id="budget" class="chat-page">
+  <section class="chat" id="budget-chat">
+    <div class="log" aria-live="polite">
+      <div class="welcome">
+        <h1>Ask about the club's money</h1>
+        <p>Answers come from the budget workbook.</p>
+        <div class="starters">
+          <button>How much money do we have right now?</button>
+          <button>How much will we have left at the end of the year?</button>
+          <button>Can we afford a $250 tent?</button>
+        </div>
+      </div>
+    </div>
+    <form class="composer">
+      <span class="prompt-mark">&gt;</span>
+      <textarea rows="1" placeholder="Can we afford…" aria-label="Your question"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<!-- ----------------------------------------------------------------- planner mode -->
+<main id="planner" class="planner" hidden>
+  <div class="work">
+    <form id="trip" class="panel" autocomplete="off">
+      <fieldset>
+        <legend>Tournament</legend>
+        <div class="grid">
+          <label class="req"><span>Tournament name</span><input data-field="tournament_name"></label>
+          <label class="req"><span>Competition type</span><input data-field="competition_type" list="competition-types"></label>
+          <div class="lookup"><label class="req"><span>Facility</span><input data-field="facility" placeholder="Name of the venue"></label></div>
+          <div class="lookup"><label class="req"><span>Street address</span><input data-field="street"></label></div>
+          <label class="req"><span>City, state</span><input data-field="city_state" placeholder="Phoenix, AZ"></label>
+          <label class="req"><span>Zip code</span><input data-field="zip" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Dates</legend>
+        <div class="grid pairs">
+          <label class="req"><span>Start date</span><input data-field="start_date" type="date"></label>
+          <label class="req"><span>Start time</span><input data-field="start_time" type="time"></label>
+          <label class="req"><span>End date</span><input data-field="end_date" type="date"></label>
+          <label class="req"><span>End time</span><input data-field="end_time" type="time"></label>
+          <label>Days to arrive early<input data-field="days_before" type="number" min="0" max="14" value="0"></label>
+          <label>Days to stay after<input data-field="days_after" type="number" min="0" max="14" value="0"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Travel</legend>
+        <div class="grid">
+          <div class="field req"><span>Who's going</span>
+            <details id="who" data-field="going">
+              <summary id="who-label">Choose people</summary>
+              <div class="popover">
+                <div class="who-tools">
+                  <button type="button" data-who="all">Everyone</button>
+                  <button type="button" data-who="players">Players</button>
+                  <button type="button" data-who="none">Clear</button>
+                </div>
+                <div id="people"></div>
+              </div>
+            </details>
+          </div>
+          <label class="req"><span>Getting there</span>
+            <select data-field="travel_mode">
+              <option value="">Choose…</option>
+              <option value="fly">Fly and rent a car</option>
+              <option value="drive_rental">Drive a rental</option>
+              <option value="drive_own">Drive our own cars</option>
+            </select></label>
+          <label data-show="fly">Bags per person
+            <select data-field="bags">
+              <option value="carry_on">Carry-on</option>
+              <option value="backpack">Backpack only</option>
+              <option value="checked">Checked bag</option>
+              <option value="carry_on_checked">Carry-on and checked bag</option>
+            </select></label>
+          <label class="req"><span>Lodging</span>
+            <select data-field="lodging">
+              <option value="hotel">Hotel</option>
+              <option value="free_stay">Free place to stay</option>
+              <option value="day_trip">Day trip, no overnight</option>
+            </select></label>
+          <label data-show="hotel">Hotel rooms<input data-field="rooms" type="number" min="1" max="30" placeholder="Automatic"></label>
+          <label data-show="hotel">Hotel breakfast
+            <select data-field="breakfast">
+              <option value="true">Preferred</option>
+              <option value="false">Not needed</option>
+            </select></label>
+        </div>
+      </fieldset>
+      <datalist id="competition-types"><option>Club</option><option>Collegiate</option><option>Tournament</option></datalist>
+      <div class="row end">
+        <span class="hint">* required</span>
+        <span id="search-error" class="error"></span>
+        <button type="submit" class="primary" id="find">Find options</button>
+      </div>
+    </form>
+
+    <div id="results" hidden>
+      <div class="panel toolbar">
+        <div id="trip-line"></div>
+        <div class="row">
+          <label class="slider">A mile of driving is worth <output id="rate-out">$1.00</output>
+            <input id="rate" type="range" min="0" max="3" step="0.25" value="1"></label>
+          <button type="button" data-shift="days_before:1">Arrive a day earlier</button>
+          <button type="button" data-shift="days_before:-1">Arrive a day later</button>
+          <button type="button" data-shift="days_after:1">Stay a day longer</button>
+        </div>
+        <div id="bag-fees" class="row hint">Bag fee estimate, per bag each way:
+          <label>carry-on $<input data-fee="carry_on" type="number" min="0" max="500" step="5" value="60"></label>
+          <label>checked $<input data-fee="checked" type="number" min="0" max="500" step="5" value="45"></label>
+        </div>
+        <p class="hint">Options are ranked by price (flights include bag fees) plus miles × that value.
+          $0 a mile ignores distance.</p>
+        <p id="stale" class="warn" hidden>The form changed. Press Find options to update these results.</p>
+      </div>
+
+      <section id="sec-flights"><h2>Flights there</h2><p class="note"></p><div class="cards"></div></section>
+      <section id="sec-returns"><h2>Flight home</h2><p class="note"></p><div class="cards"></div></section>
+      <section id="sec-cars"><h2>Rental vehicles</h2><p class="note"></p><div class="cards"></div></section>
+      <section id="sec-hotels"><h2>Hotels</h2><p class="note"></p><div class="cards"></div></section>
+
+      <div id="total" class="panel total"></div>
+
+      <form id="paperwork" class="panel" autocomplete="off">
+        <h2>Last details for the form</h2>
+        <div class="grid">
+          <label>Registration fee
+            <select data-paper="registration_fee_type">
+              <option value="">choose…</option>
+              <option value="online">Yes, paid online</option>
+              <option value="cash">Yes, cash on the day</option>
+              <option value="none">No fee</option>
+              <option value="other">Other</option>
+            </select></label>
+          <label data-when="fee-paid">Fee amount ($)<input data-paper="registration_fee_amount" type="number" min="0" step="0.01"></label>
+          <label data-when="fee-online">Payment link<input data-paper="registration_fee_url" placeholder="https://"></label>
+          <label>Fee comments<input data-paper="registration_fee_comments"></label>
+          <label>Excused absences requested?
+            <select data-paper="excused_absences"><option value="">choose…</option><option>Yes</option><option>No</option></select></label>
+          <label>Departure time<input data-paper="departure_time" type="time"></label>
+          <label>Return time<input data-paper="return_time" type="time"></label>
+          <label data-when="driving">Gas reimbursement
+            <select data-paper="gas_reimbursement">
+              <option value="">choose…</option>
+              <option value="rental">Yes, rental vehicle(s)</option>
+              <option value="personal">Yes, personal vehicle(s)</option>
+              <option value="none">No</option>
+            </select></label>
+          <label data-when="own">Number of our own vehicles<input data-paper="own_vehicles" type="number" min="1" max="20"></label>
+          <label data-when="hotel">Names on the rooms (one per room)<input data-paper="reservation_names"></label>
+          <label data-when="hotel">Hotel phone<input data-paper="hotel_phone" type="tel"></label>
+          <label data-when="hotel">hotels.com link for the hotel<input data-paper="hotels_com_link" placeholder="https://"></label>
+          <label data-when="free_stay">Overnight stay: addresses, residents, relation<input data-paper="overnight_details"></label>
+        </div>
+        <h3>Prices you checked on the real sites <span class="hint">(blank = estimate, marked "TODO: verify")</span></h3>
+        <div class="grid">
+          <label data-when="fly">Ticket price per person, without bags ($)<input data-confirm="ticket_rate" type="number" min="0" step="0.01"></label>
+          <label data-when="hotel">Hotel per room per night ($)<input data-confirm="hotel_rate" type="number" min="0" step="0.01"></label>
+          <label data-when="rental">Rental per vehicle, whole trip ($)<input data-confirm="car_price" type="number" min="0" step="0.01"></label>
+        </div>
+        <div class="row end">
+          <span id="paper-error" class="error"></span>
+          <span id="create-wait" class="warn" hidden>The form changed. Press Find options first.</span>
+          <button type="submit" class="primary" id="create">Create itinerary</button>
+        </div>
+      </form>
+
+      <section id="draft" class="panel" hidden>
+        <div class="row between"><h2>Itinerary</h2><span id="status" class="badge"></span></div>
+        <p id="draft-stale" class="warn" hidden>Something changed. Press Create itinerary again.</p>
+        <ul id="warnings" class="warnings"></ul>
+        <div id="preview" class="doc"></div>
+        <div class="row">
+          <button type="button" class="primary" id="approve">Looks good</button>
+          <button type="button" id="needs-changes">Needs changes</button>
+          <a class="button" id="dl-itinerary">Download itinerary</a>
+          <a class="button" id="dl-roster">Download roster</a>
+        </div>
+        <form id="changes" class="row" hidden>
+          <select aria-label="section">
+            <option value="2">2. Travel destination</option><option value="3">3. Funding</option>
+            <option value="4">4. Lodging</option><option value="5">5. Transportation</option>
+            <option value="1">1. Club information</option><option value="6">6. Acknowledgements</option>
+          </select>
+          <input placeholder="What needs to change?" aria-label="note" required>
+          <button type="submit">Record</button>
+        </form>
+        <p id="review-note" class="hint"></p>
+      </section>
+
+      <section id="booking" class="panel" hidden>
+        <h2>After the school approves, book here</h2>
+        <p id="submit-by"></p>
+        <ol id="steps"></ol>
+      </section>
+    </div>
+  </div>
+
+  <aside class="chat side" id="planner-chat">
+    <div class="log" aria-live="polite">
+      <div class="welcome">
+        <p>Or just tell me about the tournament, or paste the email about it, and I'll fill in the form.</p>
+      </div>
+    </div>
+    <form class="composer">
+      <span class="prompt-mark">&gt;</span>
+      <textarea rows="2" placeholder="We're going to Phoenix Jan 9-10…" aria-label="Tell Claude about the trip"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

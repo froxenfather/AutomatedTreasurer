@@ -8,6 +8,9 @@ ANTHROPIC_API_KEY=PUT YOUR KEY HERE GUYS
 
 # RAPIDAPI_KEY=
 
+# Address suggestions on the trip form (Google Cloud key with "Places API (New)" enabled)
+# GOOGLE_MAPS_API_KEY=
+
 # Copy this file and remove EXAMPLE so it j says .env
 
 # Then put your key there

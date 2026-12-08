@@ -132,6 +132,14 @@ def _pick_semester(data: dict, semester: str | None) -> str:
     return cur if cur in names else names[0]
 
 
+def cash_on_hand(data: dict, today: date | None = None) -> float | None:
+    """Actual balance as of the current semester (only as fresh as the Actual rows)."""
+    now = _semester_key(current_semester(today))
+    names = [n for n in sorted(data["semesters"], key=_semester_key)
+             if "Actual" in data["semesters"][n] and _semester_key(n) <= now]
+    return data["semesters"][names[-1]]["Actual"]["ending_balance"] if names else None
+
+
 # ------------------------------------------------------------------------------ answers
 def summary(path: str, reserve: float = 0.0, semester: str | None = None) -> dict:
     """Estimated vs actual numbers for every semester, plus the trips in the chosen one."""
@@ -140,6 +148,7 @@ def summary(path: str, reserve: float = 0.0, semester: str | None = None) -> dic
     return {
         "focus_semester": sem,
         "required_reserve": reserve,
+        "cash_on_hand": cash_on_hand(data),
         "semesters": data["semesters"],
         "focus_semester_trips": [
             {k: t[k] for k in ("tournament", "type", "start_date", "total")}
@@ -176,10 +185,14 @@ def can_afford(path: str, cost: float, reserve: float = 0.0,
                          "estimated_ending_after": after, "ok": after >= reserve})
 
     focus = balances[0] if balances else None
+    cash = cash_on_hand(data)
     return {
         "affordable": all(b["ok"] for b in balances),
         "semester": sem,
         "cost": cost,
+        # Shown beside the yes/no; it does not change it.
+        "cash_on_hand": cash,
+        "covered_by_cash_on_hand": None if cash is None else cost <= cash - reserve,
         "replaces_existing_estimate": round(replaced, 2) if replaced else None,
         "net_change_to_plan": round(change, 2),
         "required_reserve": reserve,

@@ -20,6 +20,14 @@ def _norm(s: str) -> str:
     return " ".join(s.split()).lower()
 
 
+def list_people(path: str) -> list[dict]:
+    """Players and coaches for the "who's going" picker: names only, never CWIDs or emails."""
+    drivers = {_norm(_name(r)) for r in _rows(path, "Approved Drivers")}
+    return [{"name": _name(r), "role": role, "driver": _norm(_name(r)) in drivers}
+            for sheet, role in (("Player Information", "player"), ("Coach Information", "coach"))
+            for r in _rows(path, sheet)]
+
+
 def build_roster(path: str, going: list[str] | None = None) -> dict:
     """Roster lines 'Last, First, CWID' for the players going (all players if `going` is None).
 
