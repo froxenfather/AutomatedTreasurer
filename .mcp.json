@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "treasurer": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "treasurer.mcp_server"]
+    }
+  }
+}
