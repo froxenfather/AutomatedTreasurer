@@ -1,6 +1,7 @@
 """The web server and chat layer, with a stand-in for Claude (no network)."""
 import json
 from datetime import date
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -31,7 +32,9 @@ def fake_reply(messages, *, system, tools, runner):
 
 @pytest.fixture
 def client(tmp_path):
-    app = create_app(budget_path=REAL, fetch_factory=SampleData, geo_fetch=fake_map,
+    book = tmp_path / "budget.xlsx"  # approving writes to the workbook
+    book.write_bytes(Path(REAL).read_bytes())
+    app = create_app(budget_path=str(book), fetch_factory=SampleData, geo_fetch=fake_map,
                      reply=fake_reply, today=TODAY, out_root=str(tmp_path))
     return TestClient(app, base_url="http://127.0.0.1")
 

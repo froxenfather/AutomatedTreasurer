@@ -39,8 +39,8 @@ and it could be considered sensitive, use fake data for the time being.
 - [x] **Test setup** — add `pytest` to `requirements.txt`, create `tests/`, add a tiny test
       workbook fixture (`tests/fixtures/budget_test.xlsx`) so tests never depend on the real
       budget file. Owner: Shiyuan
-- [ ] **README** — setup steps: install requirements, copy `.envEXAMPLE` to `.env`, add API
-      key, how to run the agent and the tests. Owner: ___
+- [x] **README** — setup steps: install requirements, copy `.envEXAMPLE` to `.env`, add API
+      key, how to run the agent and the tests. Owner: smwasserman
 - [x] **Club config file** — e.g. `data/club_config.json` holding fixed form values: club name,
       treasurer first/last name, CWID, phone, officer email, home city/airport (DEN).
       Needed by the itinerary form (sections 1 and 6). Keep real personal info out of git. Owner: Shiyuan
@@ -77,10 +77,10 @@ Mostly built. Remaining work:
       in the UI, the frontend part belongs to the 1.1 owner. Owner: ___
 - [x] **2.2 Formatted money** — tools return raw numbers (`12540.0`), so answers show them that
       way. Return/display amounts as `$12,540.00`. Owner: Shiyuan
-- [ ] **2.3 Add a proposed trip to the budget** — after an itinerary is approved, write its
+- [x] **2.3 Add a proposed trip to the budget** — after an itinerary is approved, write its
       estimated costs to the Tournaments tab as a `Proposed` row (treasurer flips it to
       `Estimated`). Note: openpyxl doesn't recalculate formulas, so `budget.py` already
-      recomputes totals itself — keep it that way. Owner: ___
+      recomputes totals itself — keep it that way. Owner: smwasserman
 - [ ] **2.4 (Optional) Import OreConnect transactions** — read the Transactions History export
       and fill in Actual rows. Its amounts are positive for charges, same as budget_v2. Owner: ___
 - [x] **Tests (`tests/test_budget.py`):** Owner: Shiyuan

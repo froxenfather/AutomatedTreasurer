@@ -695,7 +695,8 @@ class Plan:
         review.request_review(str(self.folder / "review.json"), text)
 
         self.draft_unpicked = self.unpicked()
-        warnings = ([f"Not picked yet: {', '.join(self.draft_unpicked)}."]
+        self.draft_quote = quote
+        warnings =([f"Not picked yet: {', '.join(self.draft_unpicked)}."]
                     if self.draft_unpicked else [])
         deadline = check_deadline(self.depart, self.today)
         if deadline["too_late"]:
@@ -723,7 +724,18 @@ class Plan:
             return {"status": review.PENDING, "final": False,
                     "error": f"Pick the {', '.join(self.draft_unpicked)}, "
                              "then press Create itinerary again."}
-        return review.approve(str(self.folder / "review.json"), self._text(), "approve")
+        out = review.approve(str(self.folder / "review.json"), self._text(), "approve")
+        if out["final"]:
+            q = self.draft_quote
+            costs = {**q, "flights": q["flights"] + q["bags"]}
+            note = "Added on approval. Other = player airfare + bag fees." if costs["flights"] else None
+            try:
+                out["budget_row"] = budget.add_proposed(
+                    self.budget_path, q["semester"], self.form["tournament_name"], self.depart,
+                    costs, note)
+            except (OSError, KeyError, ValueError) as e:  # e.g. workbook open in Excel on Windows
+                out["budget_error"] = f"Approved, but the budget was not updated: {e}"
+        return out
 
     def request_changes(self, section: int, note: str) -> dict:
         return review.request_changes(str(self.folder / "review.json"), self._text(), section, note)

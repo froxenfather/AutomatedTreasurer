@@ -66,3 +66,25 @@ def test_run_tool_bad_input_returns_error(monkeypatch, test_workbook):
     assert "error" in json.loads(tools.run_tool("can_afford", {}))
     assert "error" in json.loads(tools.run_tool("can_afford", {"cost": 1, "semester": "Fall 1999"}))
     assert "error" in json.loads(tools.run_tool("no_such_tool", {}))
+
+
+def test_add_proposed_writes_a_row_that_totals_ignore(tmp_path):
+    from datetime import date
+    import openpyxl
+    book = tmp_path / "b.xlsx"
+    book.write_bytes(Path(REAL).read_bytes())
+    before = budget.load(str(book))["semesters"]
+    costs = {"registration": 400, "lodging": 1200, "transport": 300, "flights": 900}
+    out = budget.add_proposed(str(book), "Spring 2027", "Sun Cup", date(2027, 2, 6), costs, "n")
+    assert out["total"] == 2800 and out["row"] == 18
+    again = budget.add_proposed(str(book), "Spring 2027", "sun  cup", date(2027, 2, 6),
+                                {**costs, "lodging": 1000}, "n")
+    assert again["row"] == 18  # re-approving overwrites, never duplicates
+    data = budget.load(str(book))
+    trip = [t for t in data["trips"] if budget._norm(t["tournament"]) == "sun cup"]
+    assert len(trip) == 1 and trip[0]["type"] == "Proposed" and trip[0]["total"] == 2600
+    assert trip[0]["Other"] == 900 and trip[0]["start_date"] == "2027-02-06"
+    assert data["semesters"] == before  # Proposed rows don't change any total
+    ws = openpyxl.load_workbook(book)["Tournaments"]
+    assert ws.tables["Tournaments"].ref == "A1:L18"
+    assert ws["K18"].value == "=SUM(E18:J18)"

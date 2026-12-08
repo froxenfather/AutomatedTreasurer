@@ -643,7 +643,9 @@ $("#approve").addEventListener("click", async () => {
     $("#approve").disabled = true;
     $("#changes").hidden = true;
     $("#review-note").textContent = "Approved. Nothing has been submitted or booked: download the itinerary and submit it yourself."
-      + (state.todos ? ` ${state.todos} item(s) still say "TODO: verify".` : "");
+      + (state.todos ? ` ${state.todos} item(s) still say "TODO: verify".` : "")
+      + (out.budget_row ? ` Added to the budget as a Proposed trip for ${out.budget_row.semester}: change its Type to Estimated to count it.` : "")
+      + (out.budget_error ? ` ${out.budget_error}` : "");
   } catch (e) { $("#review-note").textContent = e.message; }
 });
 $("#needs-changes").addEventListener("click", () => { $("#changes").hidden = false; });
