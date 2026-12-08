@@ -114,6 +114,62 @@ def load(path: str) -> dict:
     return {"semesters": semesters, "trips": trips}
 
 
+# ------------------------------------------------------------------------------ writing
+# Trip cost -> Tournaments column. Player airfare and bag fees have no column of their own
+# ("Coach Flights" is coaches only), so they go under Other and the note says so.
+PROPOSED_COLUMNS = {"registration": "Bid Fee", "lodging": "Hotels", "transport": "Rental Cars",
+                    "flights": "Other"}
+
+
+def add_proposed(path: str, semester: str, tournament: str, start_date: date | None,
+                 costs: dict, notes: str | None = None) -> dict:
+    """2.3: write an approved trip to the Tournaments tab as a Proposed row.
+
+    Totals ignore Proposed rows until the treasurer changes Type to Estimated. Approving the
+    same trip again overwrites its Proposed row instead of adding a second one."""
+    import openpyxl
+    from copy import copy
+    from openpyxl.utils import get_column_letter, range_boundaries
+
+    wb = openpyxl.load_workbook(path)
+    ws = wb["Tournaments"]
+    col = {str(c.value).strip(): c.column for c in ws[1] if c.value is not None}
+    filled = [r for r in range(2, ws.max_row + 1)
+              if any(ws.cell(r, c).value is not None for c in col.values())]
+
+    def cell(r, name):
+        return ws.cell(r, col[name]).value
+
+    row = next((r for r in filled if _norm(cell(r, "Semester")) == _norm(semester)
+                and _norm(cell(r, "Tournament")) == _norm(tournament)
+                and _norm(cell(r, "Type")) == "proposed"), None)
+    if row is None:
+        row = (filled[-1] if filled else 1) + 1
+        if row > 2:  # same date / $ formats as the row above
+            for c in col.values():
+                ws.cell(row, c)._style = copy(ws.cell(row - 1, c)._style)
+
+    amounts = {name: 0.0 for name in TRIP_COSTS}
+    for key, name in PROPOSED_COLUMNS.items():
+        amounts[name] += round(float(costs.get(key) or 0), 2)
+    values = {"Semester": semester, "Tournament": tournament, "Type": "Proposed",
+              "Start Date": start_date, **amounts, "Notes": notes}
+    if "Total" in col:
+        first, last = min(col[n] for n in TRIP_COSTS), max(col[n] for n in TRIP_COSTS)
+        values["Total"] = f"=SUM({get_column_letter(first)}{row}:{get_column_letter(last)}{row})"
+    for name, v in values.items():
+        if name in col:
+            ws.cell(row, col[name], v)
+
+    for table in ws.tables.values():  # keep the Excel table covering the new row
+        lo_c, lo_r, hi_c, hi_r = range_boundaries(table.ref)
+        if row > hi_r:
+            table.ref = f"{get_column_letter(lo_c)}{lo_r}:{get_column_letter(hi_c)}{row}"
+    wb.save(path)
+    return {"semester": semester, "tournament": tournament, "type": "Proposed", "row": row,
+            "total": round(sum(amounts.values()), 2)}
+
+
 def current_semester(today: date | None = None) -> str:
     today = today or date.today()
     return f"Spring {today.year}" if today.month <= 5 else f"Fall {today.year}"

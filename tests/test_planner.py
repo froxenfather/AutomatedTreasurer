@@ -47,7 +47,10 @@ def form(people):
 
 
 def make(form, tmp_path, **kw):
-    plan = Plan(form, REAL, fetch=SampleData(), geo_fetch=fake_map, today=TODAY,
+    """Plans get their own copy of the workbook, since approving writes to it."""
+    book = tmp_path / "budget.xlsx"
+    book.write_bytes(Path(REAL).read_bytes())
+    plan = Plan(form, str(book), fetch=SampleData(), geo_fetch=fake_map, today=TODAY,
                 out_root=str(tmp_path), **kw)
     plan.search()
     return plan
@@ -474,3 +477,14 @@ def test_an_unanswered_lookup_keeps_the_starting_fare(form, tmp_path, monkeypatc
     view = planned(form, tmp_path, Silent()).view()
     assert {f["basis"] for f in view["flights"]} == {"from"}
     assert "could not be checked" in view["messages"]["flights"]
+
+
+def test_approving_adds_a_proposed_trip_to_the_budget(form, tmp_path):
+    from treasurer import budget
+    plan = make(form, tmp_path)
+    full_pick(plan)
+    quote = plan.itinerary({}, {}) and plan.draft_quote
+    out = plan.approve()
+    assert out["final"] is True and out["budget_row"]["total"] == quote["total"]
+    trips = [t for t in budget.load(plan.budget_path)["trips"] if t["tournament"] == "New Years Fest"]
+    assert [t["type"] for t in trips] == ["Proposed"]
